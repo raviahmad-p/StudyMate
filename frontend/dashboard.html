@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark small">S</span>
+      <span>StudyMate</span>
+    </a>
+
+    <nav class="side-nav">
+      <a class="active" href="dashboard.html">
+        <span>⌂</span>Dashboard
+      </a>
+      <a href="#">
+        <span>▤</span>Materi Belajar
+      </a>
+      <a href="#">
+        <span>✎</span>Catatan
+      </a>
+      <a href="#">
+        <span>✓</span>Kuis dan Nilai
+      </a>
+      <a href="#">
+        <span>◷</span>Jadwal Belajar
+      </a>
+      <a href="#">
+        <span>▥</span>Progress Belajar
+      </a>
+      <a href="#">
+        <span>↓</span>Materi Offline
+      </a>
+      <a href="#">
+        <span>●</span>Profil
+      </a>
+    </nav>
+
+    <button id="logoutButton" class="sidebar-logout">
+      <span>↪</span>Keluar
+    </button>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="dashboard-main">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <button class="mobile-menu" aria-label="Buka menu">☰</button>
+
+      <div class="topbar-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Cari materi atau catatan">
+      </div>
+
+      <div class="profile-chip">
+        <div class="profile-avatar" id="profileInitial">R</div>
+        <div>
+          <b id="profileName">Mahasiswa</b>
+          <small>Pelajar</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard-wrap">
+
+      <div class="dashboard-intro">
+        <p class="eyebrow">DASHBOARD</p>
+        <h1 id="welcomeTitle">Halo, Mahasiswa!</h1>
+        <p class="muted">
+          Siap melanjutkan perjalanan belajarmu hari ini?
+        </p>
+      </div>
+
+      <!-- BANNER -->
+      <section class="welcome-panel">
+
+        <div class="welcome-content">
+          <p class="eyebrow light">RINGKASAN BELAJAR</p>
+
+          <h2>Belajar lebih teratur, setiap hari.</h2>
+
+          <p>
+            Kelola semua kegiatan akademikmu dalam satu tempat.
+          </p>
+
+          <a href="#">Mulai belajar <span>→</span></a>
+        </div>
+
+        <div class="panel-illustration" aria-hidden="true">
+          <div class="illustration-circle">
+            <div class="robot-head">
+              <span>S</span>
+            </div>
+            <div class="robot-body"></div>
+          </div>
+          <div class="illustration-star star-one">✦</div>
+          <div class="illustration-star star-two">✦</div>
+        </div>
+
+      </section>
+
+      <!-- RINGKASAN -->
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-icon blue">▤</div>
+          <div>
+            <small>Materi Belajar</small>
+            <strong>12</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon purple">✎</div>
+          <div>
+            <small>Catatan</small>
+            <strong>8</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <div>
+            <small>Kuis Selesai</small>
+            <strong>5</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div>
+          <div>
+            <small>Jadwal Aktif</small>
+            <strong>3</strong>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- MENU BELAJAR -->
+      <section class="dashboard-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AKTIVITAS</p>
+            <h2>Menu Belajar</h2>
+          </div>
+
+          <a href="#">Lihat semua</a>
+        </div>
+
+        <div class="feature-grid">
+
+          <a class="feature-card" href="#">
+            <div class="feature-icon">▤</div>
+            <span class="card-arrow">→</span>
+            <h3>Materi Belajar</h3>
+            <p>Simpan dan pelajari materi kuliah.</p>
+          </a>
+
+          <a class="feature-card" href="#">
+            <div class="feature-icon purple">✎</div>
+            <span class="card-arrow">→</span>
+            <h3>Catatan Belajar</h3>
+            <p>Buat catatan penting saat belajar.</p>
+          </a>
+
+          <a class="feature-card" href="#">
+            <div class="feature-icon green">✓</div>
+            <span class="card-arrow">→</span>
+            <h3>Kuis dan Nilai</h3>
+            <p>Uji pemahamanmu dan lihat hasil.</p>
+          </a>
+
+          <a class="feature-card" href="#">
+            <div class="feature-icon orange">◷</div>
+            <span class="card-arrow">→</span>
+            <h3>Jadwal Belajar</h3>
+            <p>Atur waktu belajar dan pengingat.</p>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- DEKORASI BAWAH -->
+      <div class="dashboard-decoration">
+        <div class="bottom-mascot">S</div>
+        <div class="bottom-book">▱</div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-form-panel">
+      <div class="auth-form-wrap">
+        <p class="eyebrow">MULAI SEKARANG</p>
+        <h1>Daftar Akun Baru</h1>
+        <p class="muted">Mulai perjalanan belajar yang lebih teratur.</p>
+        <form id="registerForm">
+          <label for="name">Nama lengkap</label>
+          <input id="name" name="name" type="text" placeholder="Masukkan nama" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Masukkan email" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required>
+          <button type="submit">Daftar</button>
+          <p id="message" class="message" aria-live="polite"></p>
+        </form>
+        <p class="switch-auth">Sudah punya akun? <a href="index.html">Masuk</a></p>
+      </div>
+    </section>
+    <section class="auth-visual" aria-hidden="true">
+      <a class="visual-brand" href="index.html"><span class="brand-mark small">S</span>StudyMate</a>
+      <div class="visual-copy">
+        <p>Raih target belajarmu</p>
+        <h2>Catat materi, kerjakan kuis, dan pantau perkembanganmu.</h2>
+      </div>
+      <div class="study-orb"><span>S</span></div>
+    </section>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/register.js"></script>
+</body>
+</html>
