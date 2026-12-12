@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d63ff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Materi Belajar - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">StudyMate</div>
+            <div class="brand-tagline">Teman Belajar Digitalmu</div>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item active">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+
+      <div class="sidebar-quote">
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <input
+          type="search"
+          id="materiSearch"
+          class="topbar-search"
+          placeholder="Cari materi atau mata kuliah..."
+        />
+        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
+          <div class="avatar-badge">SM</div>
+          <div class="profile-meta">
+            <strong>Mahasiswa</strong>
+            <small>StudyMate</small>
+          </div>
+        </a>
+      </header>
+
+      <main class="page-content">
+        <div class="breadcrumb-bar">Ruang kerja / 04-Materi Belajar</div>
+        <div class="page-header-row">
+          <div class="page-greeting" style="margin:0;">
+            <h1>Materi Belajar</h1>
+            <p style="margin:0;">Materi pendamping mata kuliah Sistem Informasi</p>
+          </div>
+          <a href="offline.html" class="btn-outline-primary" style="text-decoration:none;">Materi Offline</a>
+        </div>
+
+        <p id="materiStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;"></p>
+
+        <div class="filter-pills" id="categoryFilters">
+          <button type="button" class="filter-pill active" data-filter="Semua">Semua</button>
+        </div>
+
+        <div class="materi-grid" id="materiGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/material-downloads.js"></script>
+  <script src="assets/js/materi.js"></script>
+</body>
+</html>

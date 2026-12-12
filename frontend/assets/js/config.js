@@ -1,0 +1,1 @@
+const API_BASE = "/StudyMate/StudyMate-main/backend/api";

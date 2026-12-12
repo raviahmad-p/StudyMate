@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">StudyMate</div>
+            <div class="brand-tagline">Teman Belajar Digitalmu</div>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+
+      <div class="sidebar-quote">
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <input
+          type="search"
+          class="topbar-search"
+          placeholder="Cari materi, catatan, atau fitur..."
+        />
+        <a href="dashboard.html" class="btn-outline-primary">← Kembali ke Dashboard</a>
+      </header>
+
+      <main class="page-content">
+        <div class="page-greeting">
+          <h1>Profile</h1>
+          <p>Kelola informasi akun dan keamanan belajar kamu</p>
+        </div>
+
+        <section class="card-panel profile-banner-card">
+          <div class="profile-identity">
+            <div class="avatar-lg" id="profileAvatarLg">...</div>
+            <div>
+              <h2 id="profileDisplayName" style="font-size:1.2rem;"></h2>
+              <p id="profileDisplayEmail" style="font-size:0.86rem; color:var(--text-muted);"></p>
+              <span class="score-pill" id="profileRole" style="margin-top:6px; display:inline-block;"></span>
+            </div>
+          </div>
+          <button type="button" class="btn-outline-primary" id="toggleEditProfileBtn">Edit Profile</button>
+        </section>
+
+        <section class="card-panel">
+          <div class="card-panel-header">
+            <h3>Informasi Diri</h3>
+          </div>
+          <form id="profileInfoForm" class="info-grid">
+            <div class="info-field">
+              <label for="profName">Nama Lengkap</label>
+              <input type="text" id="profName" name="name" readonly required />
+            </div>
+            <div class="info-field">
+              <label for="profEmail">Email</label>
+              <input type="email" id="profEmail" name="email" readonly required />
+            </div>
+            <div class="info-field">
+              <label for="profMajor">Program Studi</label>
+              <input type="text" id="profMajor" name="prodi" readonly />
+            </div>
+            <div class="info-field">
+              <label for="profCampus">Institusi</label>
+              <input type="text" id="profCampus" name="campus" readonly />
+            </div>
+            <div style="grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <p id="profileStatus" style="color:var(--text-muted);font-size:0.84rem;" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn-primary" id="saveProfileBtn" hidden>Simpan Perubahan</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card-panel">
+          <div class="card-panel-header">
+            <h3>Keamanan</h3>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.9rem;">Password</strong>
+              <p style="font-size:0.84rem; color:var(--text-muted); letter-spacing:2px;">****************</p>
+            </div>
+            <button type="button" class="btn-outline-primary" id="changePasswordBtn">Ubah Password</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/profile.js"></script>
+</body>
+</html>

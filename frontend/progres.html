@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progres Belajar - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">StudyMate</div>
+            <div class="brand-tagline">Teman Belajar Digitalmu</div>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item active">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+
+      <div class="sidebar-quote">
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Statistik &amp; Pencapaian</span>
+        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
+          <div class="avatar-badge">SM</div>
+          <div class="profile-meta">
+            <strong>Mahasiswa</strong>
+            <small>StudyMate</small>
+          </div>
+        </a>
+      </header>
+
+      <main class="page-content">
+        <div class="breadcrumb-bar">Ruang kerja / 09- Progres Belajar</div>
+        <div class="page-greeting">
+          <h1>09- Progres Belajar</h1>
+          <p>Pantau pencapaian dan kebiasaan belajarmu</p>
+        </div>
+
+        <section class="card-panel">
+          <div class="card-panel-header">
+            <h3>Progres keseluruhan</h3>
+            <span class="score-pill" id="progressPercent">—</span>
+          </div>
+          <p id="progressSummary" style="font-size:0.86rem;color:var(--text-muted);">Memuat progres belajar...</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar" style="width:0%;"></div>
+          </div>
+        </section>
+
+        <p id="progressStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
+        <div class="stats-3-grid">
+          <div class="stat-box">
+            <small>Materi selesai</small>
+            <strong id="progressMaterials">—</strong>
+          </div>
+          <div class="stat-box">
+            <small>Kuis selesai</small>
+            <strong id="progressQuizCount">—</strong>
+          </div>
+          <div class="stat-box">
+            <small>Rata-rata nilai kuis</small>
+            <strong id="progressQuizAverage">—</strong>
+          </div>
+        </div>
+
+        <section class="card-panel">
+          <div class="card-panel-header">
+            <h3>Status materi</h3>
+          </div>
+          <div id="progressMaterialList" class="activity-list"><p class="empty-state">Memuat status materi...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/progress.js"></script>
+</body>
+</html>

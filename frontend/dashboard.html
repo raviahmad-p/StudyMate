@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">StudyMate</div>
+            <div class="brand-tagline">Teman Belajar Digitalmu</div>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item active">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+
+      <div class="sidebar-quote">
+        <img src="assets/img/mascot-smile.png" alt="Mascot StudyMate" class="sidebar-mascot-img" />
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <input
+          type="search"
+          id="globalSearch"
+          class="topbar-search"
+          placeholder="Cari materi, catatan, atau fitur..."
+        />
+
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta">
+              <strong id="topbarUserName">Mahasiswa</strong>
+              <small id="topbarUserRole">Mahasiswa</small>
+            </div>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item">👤 Profil Saya</a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn">🚪 Log Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-greeting">
+          <h1 id="greetingTitle">Halo, Mahasiswa!</h1>
+          <p>Pantau proses belajarmu pada mata kuliah Sistem Informasi.</p>
+        </div>
+        <p id="dashboardStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
+
+        <section class="hero-card">
+          <div>
+            <h2>Belajar Sistem Informasi selangkah demi selangkah</h2>
+            <p>Akses materi, susun target belajar, dan pantau hasil belajarmu.</p>
+          </div>
+          <a href="materi.html" class="btn-white">Mulai Belajar</a>
+        </section>
+
+        <div class="dashboard-stats-grid">
+          <div class="stat-box"><small>Total materi</small><strong id="dashboardMaterialsCount">—</strong></div>
+          <div class="stat-box"><small>Catatan belajar</small><strong id="dashboardNotesCount">—</strong></div>
+          <div class="stat-box"><small>Kuis selesai</small><strong id="dashboardQuizCount">—</strong></div>
+          <div class="stat-box"><small>Rata-rata nilai kuis</small><strong id="dashboardAverageScore">—</strong></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div>
+            <section class="card-panel">
+              <div class="card-panel-header">
+                <h3>Progres Belajar</h3>
+                <span class="score-pill" id="progressPercentLabel">—</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-muted);" id="progressDetailLabel">
+                Memuat progres materi...
+              </p>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressBarFill" style="width: 0%;"></div>
+              </div>
+            </section>
+
+            <section class="card-panel">
+              <div class="card-panel-header">
+                <h3>Aktivitas Terbaru</h3>
+              </div>
+              <div class="activity-list" id="recentActivitiesList">
+                <p class="empty-state">Memuat aktivitas belajar...</p>
+              </div>
+            </section>
+          </div>
+
+          <aside>
+            <section class="card-panel">
+              <div class="card-panel-header">
+                <h3>Jadwal Belajar Mendatang</h3>
+                <a href="jadwal.html" style="font-size:0.8rem; color:var(--primary); text-decoration:none; font-weight:600;">
+                  Jadwal Belajar
+                </a>
+              </div>
+              <div class="schedule-list" id="todayScheduleList">
+                <p class="empty-state">Memuat jadwal belajar...</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

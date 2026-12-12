@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- Sisi Kiri -->
+    <section class="auth-left">
+      <div class="auth-brand">
+        <img src="assets/img/logo.png" alt="Logo StudyMate" class="auth-brand-logo" />
+        <div>
+          <h1>Study Mate</h1>
+          <span>Teman Belajar Digitalmu</span>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <h2>Belajar Lebih Mudah,<br />Pintar Lebih Cepat</h2>
+        <p>
+          StudyMate hadir untuk menemani perjalanan belajarmu dengan materi interaktif,
+          kuis seru, dan fitur lengkap lainnya.
+        </p>
+      </div>
+
+      <div class="mascot-stage">
+        <img
+          src="assets/img/mascot.png"
+          alt="Maskot StudyMate"
+          class="mascot-custom-img"
+        />
+      </div>
+
+      <div class="auth-highlights">
+        <div class="highlight-item">
+          <div class="highlight-badge">📘</div>
+          <div>
+            <strong>Materi Interaktif</strong>
+            <small>Video, modul, gambar</small>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-badge">✅</div>
+          <div>
+            <strong>Kuis &amp; Evaluasi</strong>
+            <small>Uji pemahamanmu</small>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-badge">📈</div>
+          <div>
+            <strong>Pantau Progres</strong>
+            <small>Lihat perkembanganmu</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sisi Kanan -->
+    <section class="auth-right">
+      <div class="auth-form-box">
+        <span class="welcome-pill">SELAMAT DATANG</span>
+        <h2>Masuk ke Study Mate</h2>
+        <p class="auth-subtitle">Yuk, lanjutkan progres belajar mu hari ini!</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email mahasiswa</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-control"
+              placeholder="Email@gmail.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Kata sandi</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="form-control"
+              placeholder="Masukan kata sandi"
+              required
+            />
+          </div>
+
+          <div class="form-row-between">
+            <label class="remember-label">
+              <input type="checkbox" id="rememberMe" />
+              <span>Ingat saya</span>
+            </label>
+            <a href="#" class="link-primary" onclick="alert('Hubungi admin kampus untuk reset kata sandi.'); return false;">
+              Lupa Kata sandi?
+            </a>
+          </div>
+
+          <button type="submit" class="btn-submit">Masuk</button>
+          <p id="message" class="status-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          Belum punya akun? <a href="register.html" class="link-primary">Daftar sekarang</a>
+        </p>
+
+        <div class="divider-or">atau</div>
+
+        <button type="button" class="btn-google" onclick="alert('Login Google tersedia pada versi produksi.');">
+          <strong style="color:#ea4335;">G</strong> Masuk dengan Google
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

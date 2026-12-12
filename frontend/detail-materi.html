@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d63ff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Detail Materi - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">StudyMate</div>
+            <div class="brand-tagline">Teman Belajar Digitalmu</div>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item active">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+
+      <div class="sidebar-quote">
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <a href="materi.html" class="btn-outline-primary" style="text-decoration:none;">← Materi Belajar / Detail Materi</a>
+        <a href="offline.html" class="score-pill" style="text-decoration:none;">Lihat Materi Offline</a>
+      </header>
+
+      <main class="page-content">
+        <div class="breadcrumb-bar">Ruang kerja / 05 - Detail Materi</div>
+        <div class="page-greeting">
+          <h1>Detail Materi</h1>
+          <p>Materi Belajar / Detail Materi</p>
+        </div>
+
+        <div class="detail-layout">
+          <!-- Poster Modul -->
+          <div class="module-poster">
+            <div>
+              <span class="badge-pill" style="background:rgba(255,255,255,0.2); color:#fff;" id="detailCategory">MATERI</span>
+              <h2 style="font-size:1.5rem; margin-top:14px; line-height:1.25;" id="detailTitle">Materi Belajar</h2>
+              <p style="font-size:0.88rem; opacity:0.9; margin-top:8px;">Materi pembelajaran Sistem Informasi</p>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.25); padding-top:14px; font-size:0.8rem;">
+              <strong id="detailMeta">Materi pembelajaran</strong>
+              <div style="opacity:0.9; margin-top:4px;">File PDF tersedia jika disediakan untuk materi ini.</div>
+            </div>
+          </div>
+
+          <!-- Deskripsi & Tombol Aksi -->
+          <div class="card-panel">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+              <button type="button" class="btn-primary" id="downloadDetailBtn">
+                ⬇️ Unduh PDF
+              </button>
+              <button type="button" class="btn-outline-primary" id="saveOfflineBtn">
+                💾 Simpan untuk offline
+              </button>
+            </div>
+            <p id="detailDownloadStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;"></p>
+
+            <h3 style="font-size:1.05rem; margin-bottom:8px;">Tentang materi</h3>
+            <p id="detailAbout" style="font-size:0.9rem; color:var(--text-muted); line-height:1.65; margin-bottom:20px;">
+              Deskripsi materi belum tersedia.
+            </p>
+
+            <h3 style="font-size:1.05rem; margin-bottom:4px;">Yang akan kamu pelajari</h3>
+            <ul class="learn-list">
+              <li>Rincian topik materi belum tersedia.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/material-downloads.js"></script>
+  <script src="assets/js/detail-materi.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Belajar - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div><div class="brand-name">StudyMate</div><div class="brand-tagline">Teman Belajar Digitalmu</div></div>
+        </div>
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item active">📅 Jadwal Belajar</a>
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+      <div class="sidebar-quote">Belajar lebih mudah, selangkah demi selangkah.</div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Jadwal Belajar Materi</span>
+        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
+          <div class="avatar-badge">SM</div>
+          <div class="profile-meta"><strong>Mahasiswa</strong><small>StudyMate</small></div>
+        </a>
+      </header>
+
+      <main class="page-content">
+        <div class="breadcrumb-bar">Ruang kerja / Jadwal Belajar</div>
+        <div class="page-header-row">
+          <div class="page-greeting" style="margin:0;">
+            <h1>Jadwal Belajar</h1>
+            <p style="margin:0;">Atur waktu dan target untuk mempelajari materi Sistem Informasi</p>
+          </div>
+          <button type="button" class="btn-primary" id="addScheduleBtn">Tambah Jadwal</button>
+        </div>
+        <p id="scheduleStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
+        <div class="week-strip" id="weekStrip" aria-label="Pilih tanggal"></div>
+        <section class="card-panel">
+          <div class="card-panel-header">
+            <h3 id="scheduleDateHeading">Jadwal belajar</h3>
+            <button type="button" class="btn-outline-primary" id="showAllSchedulesBtn">Semua mendatang</button>
+          </div>
+          <div class="activity-list" id="scheduleItems"><p class="empty-state">Memuat jadwal...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="scheduleDialog" class="study-dialog" aria-labelledby="scheduleDialogTitle">
+    <form id="scheduleForm">
+      <h2 id="scheduleDialogTitle">Tambah Jadwal Belajar</h2>
+      <label for="scheduleMaterial">Materi</label>
+      <select id="scheduleMaterial" required></select>
+      <label for="scheduleDate">Tanggal belajar</label>
+      <input id="scheduleDate" type="date" required />
+      <label for="scheduleTime">Waktu belajar</label>
+      <input id="scheduleTime" type="time" required />
+      <label for="scheduleTitle">Target belajar</label>
+      <input id="scheduleTitle" type="text" maxlength="180" required placeholder="Contoh: memahami tujuan belajar hari ini" />
+      <label for="scheduleDescription">Keterangan</label>
+      <textarea id="scheduleDescription" maxlength="255" rows="3" placeholder="Catatan atau target tambahan"></textarea>
+      <p id="scheduleFormStatus" role="status" aria-live="polite"></p>
+      <div class="study-dialog-actions">
+        <button type="button" class="btn-outline-primary" id="cancelScheduleBtn">Batal</button>
+        <button type="submit" class="btn-primary" id="saveScheduleBtn">Simpan Jadwal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/schedules.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "StudyMate",
+  "short_name": "StudyMate",
+  "start_url": "./materi.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1d63ff"
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis &amp; Nilai - StudyMate</title>
+  <link rel="stylesheet" href="assets/css/workspace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <img src="assets/img/logo.png" alt="Logo StudyMate" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div><div class="brand-name">StudyMate</div><div class="brand-tagline">Teman Belajar Digitalmu</div></div>
+        </div>
+        <div class="nav-group-title">Menu Utama</div>
+        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
+        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
+        <a href="kuis.html" class="nav-link-item active">✅ Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <div class="nav-group-title">Lainnya</div>
+        <a href="progres.html" class="nav-link-item">📈 Progres</a>
+        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+      </div>
+      <div class="sidebar-quote">Belajar lebih mudah, selangkah demi selangkah.</div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Evaluasi &amp; Hasil Belajar</span>
+        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
+          <div class="avatar-badge">SM</div>
+          <div class="profile-meta"><strong>Mahasiswa</strong><small>StudyMate</small></div>
+        </a>
+      </header>
+      <main class="page-content">
+        <div class="breadcrumb-bar">Ruang kerja / Kuis &amp; Nilai</div>
+        <div class="page-greeting"><h1>Kuis &amp; Nilai</h1><p>Uji pemahaman berdasarkan materi Sistem Informasi</p></div>
+        <p id="quizStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
+        <div class="stats-3-grid">
+          <div class="stat-box"><small>Kuis tersedia</small><strong id="availableQuizCount">—</strong></div>
+          <div class="stat-box"><small>Nilai rata-rata</small><strong id="quizAverageScore">—</strong></div>
+          <div class="stat-box"><small>Kuis selesai</small><strong id="completedQuizCount">—</strong></div>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Daftar kuis</h3>
+        <div id="quizList" class="quiz-list"><p class="empty-state">Memuat kuis...</p></div>
+        <section class="card-panel" style="margin-top:20px;">
+          <div class="card-panel-header"><h3>Riwayat nilai</h3></div>
+          <div id="quizHistory" class="activity-list"><p class="empty-state">Memuat riwayat...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="quizDialog" class="study-dialog quiz-dialog" aria-labelledby="quizDialogTitle">
+    <form id="quizForm">
+      <h2 id="quizDialogTitle">Kuis</h2>
+      <div id="quizQuestions"></div>
+      <p id="quizFormStatus" role="status" aria-live="polite"></p>
+      <div class="study-dialog-actions">
+        <button type="button" class="btn-outline-primary" id="cancelQuizBtn">Batal</button>
+        <button type="submit" class="btn-primary" id="submitQuizBtn">Kirim Jawaban</button>
+      </div>
+    </form>
+    <div id="quizResult" hidden>
+      <h2>Hasil Kuis</h2>
+      <p id="quizResultMessage"></p>
+      <button type="button" class="btn-primary" id="closeQuizResultBtn">Tutup</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/quizzes.js"></script>
+</body>
+</html>

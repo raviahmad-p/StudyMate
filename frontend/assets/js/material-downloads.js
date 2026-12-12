@@ -1,0 +1,188 @@
+(function () {
+  const CACHE_NAME = "studymate-material-pdfs-v1";
+  let currentUserId = null;
+
+  async function initializeUser() {
+    if (currentUserId) return currentUserId;
+    if (navigator.onLine) {
+      const base = typeof API_BASE !== "undefined"
+        ? API_BASE
+        : "/StudyMate/StudyMate-main/backend/api";
+      const response = await fetch(`${base.replace(/\/+$/, "")}/me.php`, { credentials: "same-origin" });
+      if (response.status === 401) {
+        window.location.replace("index.html");
+        throw new Error("Silakan login terlebih dahulu.");
+      }
+      if (!response.ok) throw new Error("Identitas akun tidak dapat diverifikasi.");
+      const payload = await response.json();
+      currentUserId = String(payload.user.id);
+      localStorage.setItem("studymate_offline_user_id", currentUserId);
+      return currentUserId;
+    }
+
+    currentUserId = localStorage.getItem("studymate_offline_user_id");
+    if (!currentUserId) throw new Error("Akun offline tidak tersedia pada perangkat ini.");
+    return currentUserId;
+  }
+
+  async function getApiUrl(id) {
+    const userId = await initializeUser();
+    const base = typeof API_BASE !== "undefined"
+      ? API_BASE
+      : "/StudyMate/StudyMate-main/backend/api";
+    return `${base.replace(/\/+$/, "")}/download-material.php?id=${encodeURIComponent(id)}&offline_user=${encodeURIComponent(userId)}`;
+  }
+
+  async function getStorageKey() {
+    return `studymate_downloaded_materials_v1_${await initializeUser()}`;
+  }
+
+  async function getStoredMaterials() {
+    const raw = localStorage.getItem(await getStorageKey());
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  async function storeMaterials(materials) {
+    localStorage.setItem(await getStorageKey(), JSON.stringify(materials));
+  }
+
+  function makeFilename(title) {
+    const safeTitle = title
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "")
+      .replace(/\s+/g, "_")
+      .replace(/^\.+|\.+$/g, "")
+      .slice(0, 100);
+    return `${safeTitle || "materi"}.pdf`;
+  }
+
+  function saveBlob(blob, filename) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+  }
+
+  async function getCache() {
+    if (!("caches" in window)) {
+      throw new Error("Browser ini tidak mendukung penyimpanan offline.");
+    }
+    return caches.open(CACHE_NAME);
+  }
+
+  async function hasMaterial(id) {
+    const cache = await getCache();
+    return Boolean(await cache.match(await getApiUrl(id)));
+  }
+
+  async function downloadMaterial(material) {
+    const url = await getApiUrl(material.id);
+    const cache = await getCache();
+    const cachedResponse = await cache.match(url);
+
+    if (cachedResponse) {
+      return { alreadySaved: true };
+    }
+
+    let response;
+    try {
+      response = await fetch(url, { credentials: "same-origin" });
+    } catch (error) {
+      if (!navigator.onLine) {
+        throw new Error("Tidak ada koneksi internet dan materi belum tersimpan offline.");
+      }
+      throw error;
+    }
+    if (!response.ok) {
+      let message = "Materi gagal diunduh.";
+      try {
+        const errorData = await response.clone().json();
+        if (errorData.message) message = errorData.message;
+      } catch {
+        if (!navigator.onLine) message = "Tidak ada koneksi internet dan materi belum tersimpan offline.";
+      }
+      throw new Error(message);
+    }
+
+    const contentType = response.headers.get("Content-Type") || "";
+    const bytes = await response.arrayBuffer();
+    const signature = new TextDecoder().decode(bytes.slice(0, 5));
+    if (!contentType.toLowerCase().includes("application/pdf") || signature !== "%PDF-") {
+      throw new Error("Server tidak mengirim file PDF yang valid.");
+    }
+
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    try {
+      await cache.put(url, new Response(blob.slice(0), {
+        status: 200,
+        headers: { "Content-Type": "application/pdf" }
+      }));
+
+      const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
+      materials.push({
+        id: material.id,
+        title: material.title,
+        url,
+        downloadedAt: new Date().toISOString()
+      });
+      await storeMaterials(materials);
+    } catch (error) {
+      saveBlob(blob, makeFilename(material.title));
+      throw new Error("File berhasil diunduh, tetapi gagal disimpan untuk akses offline. Periksa ruang penyimpanan browser.");
+    }
+
+    saveBlob(blob, makeFilename(material.title));
+    return { alreadySaved: false };
+  }
+
+  async function listDownloadedMaterials() {
+    const stored = await getStoredMaterials();
+    const cache = await getCache();
+    const available = [];
+
+    for (const item of stored) {
+      const response = await cache.match(item.url || await getApiUrl(item.id));
+      if (response) {
+        available.push({ ...item, url: item.url || await getApiUrl(item.id) });
+      }
+    }
+
+    if (available.length !== stored.length) await storeMaterials(available);
+    return available;
+  }
+
+  async function removeMaterial(id) {
+    const url = await getApiUrl(id);
+    const cache = await getCache();
+    await cache.delete(url);
+    await storeMaterials((await getStoredMaterials()).filter((item) => String(item.id) !== String(id)));
+  }
+
+  function viewerUrl(id) {
+    return `materi-offline.html?id=${encodeURIComponent(id)}`;
+  }
+
+  async function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    await navigator.serviceWorker.register("service-worker.js", { scope: "./" });
+  }
+
+  window.StudyMateDownloads = {
+    initializeUser,
+    getCachedResponse: async (url) => (await getCache()).match(url),
+    downloadMaterial,
+    hasMaterial,
+    listDownloadedMaterials,
+    removeMaterial,
+    viewerUrl,
+    registerServiceWorker
+  };
+})();
