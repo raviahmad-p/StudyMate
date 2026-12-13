@@ -17,7 +17,9 @@
 body {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
-  background: #ffffff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
+    url("../img/studymate-background.jpg") center / cover fixed no-repeat;
   color: var(--text-dark);
 }
 
@@ -29,7 +31,8 @@ body {
 
 /* Sisi Kiri: Branding & Ilustrasi */
 .auth-left {
-  background: linear-gradient(180deg, #f3f8ff 0%, #dceaff 100%);
+  background: linear-gradient(180deg, rgba(243, 248, 255, 0.78), rgba(220, 234, 255, 0.78));
+  backdrop-filter: blur(3px);
   padding: 36px 48px;
   display: flex;
   flex-direction: column;
@@ -171,7 +174,8 @@ body {
 
 /* Sisi Kanan: Form */
 .auth-right {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
   padding: 40px 52px;
   display: flex;
   flex-direction: column;
@@ -236,6 +240,28 @@ body {
   background: #ffffff;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(29, 99, 255, 0.14);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 105px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px;
 }
 
 .form-row-between {
@@ -318,6 +344,13 @@ body {
   background: #f1f5f9;
 }
 
+.google-signin-container {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  margin: 4px 0;
+}
+
 .auth-switch {
   text-align: center;
   font-size: 0.86rem;
@@ -343,6 +376,343 @@ body {
   .auth-right {
     padding: 32px 24px;
   }
+}
+
+body.login-page {
+  min-height: 100vh;
+  background: #eff6ff;
+  padding: 0;
+  font-family: "Manrope", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+body.login-page .auth-wrapper {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  min-height: 520px;
+  grid-template-columns: 60% 40%;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: none;
+  position: relative;
+}
+
+body.login-page .auth-left {
+  background-color: #eff6ff;
+  background-image: url("../img/login-left-design.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 0;
+  justify-content: flex-start;
+  position: relative;
+}
+
+body.login-page .auth-left > * {
+  display: none;
+}
+
+body.login-page .auth-brand {
+  gap: 9px;
+  z-index: 2;
+}
+
+body.login-page .auth-brand-logo {
+  width: 58px;
+  height: 58px;
+}
+
+body.login-page .auth-brand h1 {
+  font-size: 1.6rem;
+  color: #1359cf;
+}
+
+body.login-page .auth-brand span {
+  color: #5c78a6;
+  font-size: 0.78rem;
+}
+
+body.login-page .auth-hero {
+  margin: 48px 0 0;
+  max-width: 520px;
+  z-index: 2;
+}
+
+body.login-page .auth-hero h2 {
+  color: #153f91;
+  font-size: 2.25rem;
+  line-height: 1.18;
+  margin-bottom: 12px;
+}
+
+body.login-page .auth-hero p {
+  max-width: 440px;
+  color: #4d668e;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+body.login-page .mascot-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 82px;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+body.login-page .mascot-custom-img {
+  width: 480px;
+  max-height: 470px;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.login-page .auth-highlights {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  z-index: 3;
+}
+
+body.login-page .highlight-item {
+  min-height: 68px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+body.login-page .highlight-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+}
+
+body.login-page .highlight-item strong {
+  font-size: 0.82rem;
+}
+
+body.login-page .highlight-item small {
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+body.login-page .auth-right {
+  background: #ffffff;
+  padding: 32px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+body.login-page .auth-form-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 300px;
+  margin: 0;
+  text-align: center;
+}
+
+body.login-page .welcome-pill {
+  color: #1764ef;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+body.login-page .auth-form-box h2 {
+  color: #111827;
+  font-size: 1.72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 5px;
+  letter-spacing: -0.035em;
+}
+
+body.login-page .auth-form-box h2 span {
+  color: #2f73ef;
+}
+
+body.login-page .auth-subtitle {
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+body.login-page .form-group {
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+body.login-page .form-group label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+body.login-page .form-control {
+  height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 8px 12px;
+}
+
+body.login-page .form-row-between {
+  margin: 6px 0 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+body.login-page .btn-submit {
+  height: 38px;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+body.login-page .auth-switch {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+body.login-page .divider-or {
+  margin: 10px 0 6px;
+  font-size: 0.72rem;
+}
+
+body.login-page .google-signin-container {
+  min-height: 38px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body.login-page .status-message {
+  margin-top: 6px;
+  min-height: 16px;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 960px) {
+  body.login-page {
+    padding: 20px;
+  }
+  body.login-page .auth-wrapper {
+    height: auto;
+    min-height: calc(100vh - 40px);
+    grid-template-columns: 1fr;
+  }
+  body.login-page .auth-left {
+    display: none;
+  }
+  body.login-page .auth-right {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+    align-items: center;
+  }
+  body.login-page .auth-form-box {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+  }
+}
+
+body.register-page .auth-wrapper {
+  min-height: 520px;
+  background: #ffffff;
+}
+
+body.register-page .auth-right {
+  background: #ffffff;
+  padding: 24px;
+}
+
+body.register-page .auth-form-box {
+  left: 50%;
+  max-width: 300px;
+}
+
+body.register-page .auth-form-box h2 {
+  font-size: 1.08rem;
+  line-height: 1.2;
+  margin-bottom: 3px;
+  text-align: left;
+}
+
+body.register-page .auth-subtitle {
+  max-width: 250px;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+body.register-page .form-group {
+  margin-bottom: 6px;
+}
+
+body.register-page .form-group label {
+  font-size: 0.68rem;
+  margin-bottom: 3px;
+}
+
+body.register-page .form-control {
+  height: 34px;
+  font-size: 0.72rem;
+  padding: 7px 10px;
+}
+
+body.register-page .password-field .form-control {
+  padding-right: 82px;
+}
+
+body.register-page .password-toggle {
+  right: 5px;
+  font-size: 0.62rem;
+  padding: 4px;
+}
+
+body.register-page .btn-submit {
+  height: 34px;
+  margin-top: 2px;
+  font-size: 0.78rem;
+}
+
+body.register-page .auth-switch {
+  display: none;
+}
+
+body.register-page .divider-or {
+  margin: 7px 0 4px;
+  font-size: 0.68rem;
+}
+
+body.register-page .google-signin-container {
+  min-height: 34px;
+}
+
+body.register-page .status-message {
+  margin-top: 3px;
+  min-height: 12px;
+  font-size: 0.62rem;
 }
 
 .mascot-stage {

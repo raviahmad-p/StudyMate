@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jadwal Belajar - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=31" />
 </head>
-<body>
+<body class="app-page schedule-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -15,37 +15,46 @@
           <div><div class="brand-name">StudyMate</div><div class="brand-tagline">Teman Belajar Digitalmu</div></div>
         </div>
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item active">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item active"><span class="nav-icon">▦</span> Jadwal Belajar</a>
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
-      <div class="sidebar-quote">Belajar lebih mudah, selangkah demi selangkah.</div>
+      <div class="sidebar-quote">
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Jadwal Belajar Materi</span>
-        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
-          <div class="avatar-badge">SM</div>
-          <div class="profile-meta"><strong>Mahasiswa</strong><small>StudyMate</small></div>
-        </a>
+        <span class="topbar-breadcrumb">Ruang kerja / Jadwal Belajar</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta"><strong id="topbarUserName">Mahasiswa</strong><small id="topbarUserRole">Mahasiswa</small></div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
+          </div>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / Jadwal Belajar</div>
         <div class="page-header-row">
           <div class="page-greeting" style="margin:0;">
             <h1>Jadwal Belajar</h1>
-            <p style="margin:0;">Atur waktu dan target untuk mempelajari materi Sistem Informasi</p>
+            <p style="margin:0;">Rencanakan waktu belajar agar tetap konsisten</p>
           </div>
           <button type="button" class="btn-primary" id="addScheduleBtn">Tambah Jadwal</button>
         </div>
         <p id="scheduleStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
+        <h2 class="week-title">Minggu ini</h2>
         <div class="week-strip" id="weekStrip" aria-label="Pilih tanggal"></div>
         <section class="card-panel">
           <div class="card-panel-header">

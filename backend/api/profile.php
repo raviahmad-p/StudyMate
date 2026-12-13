@@ -19,10 +19,21 @@ if ($method !== 'GET' && $method !== 'PUT' && $method !== 'PATCH' && $method !==
 
 try {
     $pdo = getDbConnection();
+    $userColumns = $pdo->query('SHOW COLUMNS FROM users')->fetchAll();
+    $hasProfilePhoto = false;
+    foreach ($userColumns as $column) {
+        if (($column['Field'] ?? '') === 'profile_photo') {
+            $hasProfilePhoto = true;
+            break;
+        }
+    }
+    if (!$hasProfilePhoto) {
+        $pdo->exec("ALTER TABLE users ADD COLUMN profile_photo VARCHAR(255) NULL DEFAULT NULL");
+    }
 
     if ($method === 'GET') {
         $stmt = $pdo->prepare(
-            'SELECT id, name, email, role, prodi, campus
+            'SELECT id, name, email, role, prodi, campus, profile_photo
              FROM users
              WHERE id = :id
              LIMIT 1'
@@ -35,6 +46,88 @@ try {
         }
 
         sendJson(200, ['success' => true, 'user' => $user]);
+    }
+
+    if ($method === 'POST' && isset($_FILES['profile_photo'])) {
+        $upload = $_FILES['profile_photo'];
+
+        if (!isset($upload['error']) || $upload['error'] !== UPLOAD_ERR_OK) {
+            sendJson(400, ['success' => false, 'message' => 'Upload foto profil gagal.']);
+        }
+        if (!isset($upload['tmp_name']) || !is_uploaded_file($upload['tmp_name'])) {
+            sendJson(400, ['success' => false, 'message' => 'File foto tidak valid.']);
+        }
+        if ((int)($upload['size'] ?? 0) > 2 * 1024 * 1024) {
+            sendJson(400, ['success' => false, 'message' => 'Ukuran foto maksimal 2 MB.']);
+        }
+
+        $imageInfo = @getimagesize($upload['tmp_name']);
+        if ($imageInfo === false) {
+            sendJson(400, ['success' => false, 'message' => 'File harus berupa gambar JPG, PNG, atau WebP.']);
+        }
+
+        $extensionByMime = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+        ];
+        $mime = (string)($imageInfo['mime'] ?? '');
+        if (!isset($extensionByMime[$mime])) {
+            sendJson(400, ['success' => false, 'message' => 'Format foto hanya JPG, PNG, atau WebP.']);
+        }
+
+        $userColumns = $pdo->query('SHOW COLUMNS FROM users')->fetchAll();
+        $hasProfilePhoto = false;
+        foreach ($userColumns as $column) {
+            if (($column['Field'] ?? '') === 'profile_photo') {
+                $hasProfilePhoto = true;
+                break;
+            }
+        }
+        if (!$hasProfilePhoto) {
+            $pdo->exec("ALTER TABLE users ADD COLUMN profile_photo VARCHAR(255) NULL DEFAULT NULL");
+        }
+
+        $uploadDirectory = dirname(__DIR__) . '/storage/profile-photos';
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0775, true) && !is_dir($uploadDirectory)) {
+            sendJson(500, ['success' => false, 'message' => 'Folder penyimpanan foto tidak dapat dibuat.']);
+        }
+
+        $filename = 'user-' . $userId . '-' . bin2hex(random_bytes(8)) . '.' . $extensionByMime[$mime];
+        $targetPath = $uploadDirectory . '/' . $filename;
+        if (!move_uploaded_file($upload['tmp_name'], $targetPath)) {
+            sendJson(500, ['success' => false, 'message' => 'Foto profil tidak dapat disimpan.']);
+        }
+
+        $oldStmt = $pdo->prepare('SELECT profile_photo FROM users WHERE id = :id LIMIT 1');
+        $oldStmt->execute(['id' => $userId]);
+        $oldPhoto = (string)($oldStmt->fetchColumn() ?: '');
+
+        $update = $pdo->prepare('UPDATE users SET profile_photo = :profile_photo WHERE id = :id');
+        $relativePath = 'backend/storage/profile-photos/' . $filename;
+        $update->execute(['profile_photo' => $relativePath, 'id' => $userId]);
+
+        if ($oldPhoto !== '' && str_starts_with($oldPhoto, 'backend/storage/profile-photos/')) {
+            $oldPath = dirname(__DIR__) . '/' . substr($oldPhoto, strlen('backend/'));
+            if (is_file($oldPath)) {
+                @unlink($oldPath);
+            }
+        }
+
+        $profileStmt = $pdo->prepare(
+            'SELECT id, name, email, role, prodi, campus, profile_photo
+             FROM users
+             WHERE id = :id
+             LIMIT 1'
+        );
+        $profileStmt->execute(['id' => $userId]);
+        $user = $profileStmt->fetch();
+
+        sendJson(200, [
+            'success' => true,
+            'message' => 'Foto profil berhasil diperbarui.',
+            'user' => $user,
+        ]);
     }
 
     $data = getJsonBody();
@@ -100,7 +193,7 @@ try {
     ]);
 
     $profileStmt = $pdo->prepare(
-        'SELECT id, name, email, role, prodi, campus
+        'SELECT id, name, email, role, prodi, campus, profile_photo
          FROM users
          WHERE id = :id
          LIMIT 1'

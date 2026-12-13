@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1d63ff" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Detail Materi - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=38" />
 </head>
-<body>
+<body class="app-page detail-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -21,79 +21,85 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item active">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item active"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
 
       <div class="sidebar-quote">
-        Belajar lebih mudah, selangkah demi selangkah.
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar Lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <a href="materi.html" class="btn-outline-primary" style="text-decoration:none;">← Materi Belajar / Detail Materi</a>
-        <a href="offline.html" class="score-pill" style="text-decoration:none;">Lihat Materi Offline</a>
+        <span class="topbar-breadcrumb">Ruang kerja / Detail Materi</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta"><strong id="topbarUserName">Mahasiswa</strong><small id="topbarUserRole">Mahasiswa</small></div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
+          </div>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / 05 - Detail Materi</div>
         <div class="page-greeting">
           <h1>Detail Materi</h1>
           <p>Materi Belajar / Detail Materi</p>
         </div>
+        <h2 class="detail-module-title" id="detailPageTitle">Detail Materi</h2>
+        <p class="detail-module-subtitle" id="detailPageSubtitle">Pelajari Prinsip Dasar Materi Ini</p>
 
         <div class="detail-layout">
           <!-- Poster Modul -->
           <div class="module-poster">
-            <div>
-              <span class="badge-pill" style="background:rgba(255,255,255,0.2); color:#fff;" id="detailCategory">MATERI</span>
-              <h2 style="font-size:1.5rem; margin-top:14px; line-height:1.25;" id="detailTitle">Materi Belajar</h2>
-              <p style="font-size:0.88rem; opacity:0.9; margin-top:8px;">Materi pembelajaran Sistem Informasi</p>
+            <div class="module-detail-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg>
             </div>
-            <div style="border-top:1px solid rgba(255,255,255,0.25); padding-top:14px; font-size:0.8rem;">
-              <strong id="detailMeta">Materi pembelajaran</strong>
-              <div style="opacity:0.9; margin-top:4px;">File PDF tersedia jika disediakan untuk materi ini.</div>
+            <div class="module-poster-meta">
+              <strong id="detailMeta">Materi Pembelajaran</strong>
+              <div id="detailMetaSummary">Rincian Modul Pembelajaran</div>
             </div>
           </div>
 
           <!-- Deskripsi & Tombol Aksi -->
           <div class="card-panel">
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-              <button type="button" class="btn-primary" id="downloadDetailBtn">
-                ⬇️ Unduh PDF
-              </button>
-              <button type="button" class="btn-outline-primary" id="saveOfflineBtn">
-                💾 Simpan untuk offline
-              </button>
-            </div>
-            <p id="detailDownloadStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;"></p>
-
-            <h3 style="font-size:1.05rem; margin-bottom:8px;">Tentang materi</h3>
-            <p id="detailAbout" style="font-size:0.9rem; color:var(--text-muted); line-height:1.65; margin-bottom:20px;">
-              Deskripsi materi belum tersedia.
-            </p>
-
-            <h3 style="font-size:1.05rem; margin-bottom:4px;">Yang akan kamu pelajari</h3>
-            <ul class="learn-list">
-              <li>Rincian topik materi belum tersedia.</li>
+            <p id="detailDownloadStatus" role="status" aria-live="polite"></p>
+            <h3>Tentang materi</h3>
+            <p id="detailAbout" hidden></p>
+            <h3 class="detail-learn-title">Yang akan Kamu Pelajari</h3>
+            <ul class="learn-list" id="detailTopics">
+              <li>Rincian Topik Materi Belum Tersedia.</li>
             </ul>
+            <button type="button" class="btn-primary detail-open-submaterials" id="showSubmaterialsBtn">Lihat submateri</button>
           </div>
         </div>
+        <div class="detail-action-row">
+          <button type="button" class="btn-primary" id="downloadDetailBtn">Unduh PDF</button>
+          <button type="button" class="btn-outline-primary" id="saveOfflineBtn">Simpan untuk Offline</button>
+        </div>
+        <section class="detail-submaterials" id="detailSubmaterials" hidden>
+          <div id="submaterialProgress"></div>
+          <div id="submaterialList" class="submaterial-list"></div>
+        </section>
       </main>
     </div>
   </div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/js/material-downloads.js"></script>
-  <script src="assets/js/detail-materi.js"></script>
+  <script src="assets/js/material-downloads.js?v=38"></script>
+  <script src="assets/js/detail-materi.js?v=38"></script>
 </body>
 </html>

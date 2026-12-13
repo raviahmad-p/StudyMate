@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profile - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=13" />
 </head>
-<body>
+<body class="app-page profile-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -19,53 +19,61 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
+        <a href="profile.html" class="nav-link-item active"><span class="nav-icon">●</span> Profile</a>
       </div>
 
       <div class="sidebar-quote">
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
         Belajar lebih mudah, selangkah demi selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <input
-          type="search"
-          class="topbar-search"
-          placeholder="Cari materi, catatan, atau fitur..."
-        />
-        <a href="dashboard.html" class="btn-outline-primary">← Kembali ke Dashboard</a>
+        <span></span>
+        <div class="profile-trigger profile-trigger-static">
+          <div class="avatar-badge" id="topbarInitials">RA</div>
+          <div class="profile-meta">
+            <strong id="topbarUserName">Mahasiswa</strong>
+            <small>Mahasiswa</small>
+          </div>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="page-greeting">
-          <h1>Profile</h1>
-          <p>Kelola informasi akun dan keamanan belajar kamu</p>
-        </div>
-
         <section class="card-panel profile-banner-card">
           <div class="profile-identity">
-            <div class="avatar-lg" id="profileAvatarLg">...</div>
+            <div class="avatar-lg" id="profileAvatarLg">
+              <img id="profileAvatarImage" alt="Foto profil mahasiswa" hidden />
+            </div>
+            <label class="profile-photo-upload" for="profilePhotoInput" title="Unggah foto profil">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8.2 5.5l1.1-1.7h5.4l1.1 1.7H18a3 3 0 0 1 3 3v7.2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8.5a3 3 0 0 1 3-3h2.2z" />
+                <circle cx="12" cy="12.2" r="3.4" />
+              </svg>
+            </label>
+            <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
             <div>
               <h2 id="profileDisplayName" style="font-size:1.2rem;"></h2>
               <p id="profileDisplayEmail" style="font-size:0.86rem; color:var(--text-muted);"></p>
               <span class="score-pill" id="profileRole" style="margin-top:6px; display:inline-block;"></span>
             </div>
           </div>
-          <button type="button" class="btn-outline-primary" id="toggleEditProfileBtn">Edit Profile</button>
         </section>
 
         <section class="card-panel">
           <div class="card-panel-header">
             <h3>Informasi Diri</h3>
+            <button type="button" class="btn-outline-primary profile-edit-btn" id="toggleEditProfileBtn">Edit Profile</button>
           </div>
           <form id="profileInfoForm" class="info-grid">
             <div class="info-field">

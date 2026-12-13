@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1d63ff" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Materi Offline - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=39" />
 </head>
-<body>
+<body class="app-page offline-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -21,42 +21,53 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item active">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item active"><span class="nav-icon">↓</span> Offline</a>
       </div>
 
       <div class="sidebar-quote">
-        Belajar lebih mudah, selangkah demi selangkah.
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar Lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <a href="materi.html" class="btn-outline-primary" style="text-decoration:none;">← Materi Belajar</a>
-        <span class="score-pill" id="offlineCount">File tersimpan (0)</span>
+        <span class="topbar-breadcrumb">Ruang kerja / Materi Offline</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta"><strong id="topbarUserName">Mahasiswa</strong><small id="topbarUserRole">Mahasiswa</small></div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
+          </div>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / 10 - Materi Offline</div>
         <div class="page-greeting">
           <h1>Materi Offline</h1>
-          <p>PDF yang sudah diunduh tersimpan di perangkat ini dan dapat dibuka tanpa internet.</p>
+          <p>Akses materi yang telah diunduh kapan saja</p>
         </div>
-        <p id="offlineStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;"></p>
+        <p id="offlineStatus" role="status" aria-live="polite" class="offline-status"></p>
+        <h2 class="offline-list-title">File tersimpan</h2>
         <div id="offlineMaterialsList" aria-live="polite"></div>
       </main>
     </div>
   </div>
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/material-downloads.js"></script>
-  <script src="assets/js/offline.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/material-downloads.js?v=39"></script>
+  <script src="assets/js/offline.js?v=39"></script>
 </body>
 </html>

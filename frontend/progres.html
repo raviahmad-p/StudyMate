@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Progres Belajar - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=32" />
 </head>
-<body>
+<body class="app-page progress-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -19,74 +19,88 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item active">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item active"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
 
       <div class="sidebar-quote">
-        Belajar lebih mudah, selangkah demi selangkah.
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Statistik &amp; Pencapaian</span>
-        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
-          <div class="avatar-badge">SM</div>
-          <div class="profile-meta">
-            <strong>Mahasiswa</strong>
-            <small>StudyMate</small>
+        <span class="topbar-breadcrumb">Ruang kerja / Progres Belajar</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta"><strong id="topbarUserName">Mahasiswa</strong><small id="topbarUserRole">Mahasiswa</small></div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
           </div>
-        </a>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / 09- Progres Belajar</div>
         <div class="page-greeting">
-          <h1>09- Progres Belajar</h1>
-          <p>Pantau pencapaian dan kebiasaan belajarmu</p>
+          <h1>Progres Belajar</h1>
+          <p>Pantau Pencapaian dan Kebiasaan Belajar Kamu</p>
         </div>
-
-        <section class="card-panel">
-          <div class="card-panel-header">
-            <h3>Progres keseluruhan</h3>
-            <span class="score-pill" id="progressPercent">—</span>
-          </div>
-          <p id="progressSummary" style="font-size:0.86rem;color:var(--text-muted);">Memuat progres belajar...</p>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressBar" style="width:0%;"></div>
-          </div>
-        </section>
 
         <p id="progressStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
         <div class="stats-3-grid">
           <div class="stat-box">
-            <small>Materi selesai</small>
+            <small>Materi Selesai</small>
             <strong id="progressMaterials">—</strong>
           </div>
           <div class="stat-box">
-            <small>Kuis selesai</small>
-            <strong id="progressQuizCount">—</strong>
+            <small>Total Waktu Belajar</small>
+            <strong id="progressQuizCount">— Menit</strong>
           </div>
           <div class="stat-box">
-            <small>Rata-rata nilai kuis</small>
+            <small>Kuis Diselesaikan</small>
             <strong id="progressQuizAverage">—</strong>
           </div>
         </div>
 
-        <section class="card-panel">
-          <div class="card-panel-header">
-            <h3>Status materi</h3>
-          </div>
-          <div id="progressMaterialList" class="activity-list"><p class="empty-state">Memuat status materi...</p></div>
-        </section>
+        <div class="progress-layout">
+          <section class="card-panel progress-overall-card">
+            <div class="card-panel-header"><h3>Progres Keseluruhan</h3></div>
+            <strong class="progress-big-percent" id="progressPercent">—</strong>
+            <p id="progressSummary" class="progress-summary">Memuat Progres Belajar...</p>
+            <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%;"></div></div>
+            <h3 class="weekly-title">Aktivitas Mingguan</h3>
+            <div class="progress-week-bars" aria-label="Aktivitas belajar mingguan">
+              <div><span style="height:38px"></span><small>S</small></div>
+              <div><span style="height:62px"></span><small>S</small></div>
+              <div><span style="height:48px"></span><small>R</small></div>
+              <div><span style="height:74px"></span><small>K</small></div>
+              <div><span style="height:58px"></span><small>J</small></div>
+              <div><span style="height:82px"></span><small>S</small></div>
+              <div><span style="height:30px"></span><small>M</small></div>
+            </div>
+          </section>
+
+          <section class="card-panel achievement-panel">
+            <div class="card-panel-header"><h3>Pencapaian</h3></div>
+            <div class="achievement-list">
+              <div><span class="achievement-icon fire">🔥</span><strong id="achievementStreak">0 Hari Konsisten</strong></div>
+              <div><span class="achievement-icon book">📚</span><strong id="achievementMaterials">0 Materi Selesai</strong></div>
+              <div><span class="achievement-icon star">⭐</span><strong id="achievementQuiz">Nilai Di Atas 0</strong></div>
+            </div>
+          </section>
+        </div>
+        <div id="progressMaterialList" hidden></div>
       </main>
     </div>
   </div>

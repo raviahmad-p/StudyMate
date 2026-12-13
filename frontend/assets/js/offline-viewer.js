@@ -23,6 +23,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    if (material.kind === "module") {
+      const payload = await response.json();
+      document.title = `${payload.title} - StudyMate`;
+      document.getElementById("viewerTitle").textContent = payload.title;
+      frame.hidden = true;
+      const content = document.createElement("section");
+      content.style.cssText = "max-width:900px;margin:0 auto;padding:24px;border:1px solid #edf2f8;border-radius:12px;background:#fff;";
+      content.innerHTML = `<h2>${payload.title}</h2><p>${payload.summary || ""}</p>${payload.submaterials.map((item) => `
+        <article style="margin-top:16px;padding-bottom:12px;border-bottom:1px solid #edf2f8;">
+          <h3>${item.title}</h3>
+          <p>${item.summary || ""}</p>
+          ${item.content ? `<div>${item.content.replace(/\n/g,"<br>")}</div>` : ""}
+          ${item.example_text ? `<h4>Contoh penerapan</h4><p>${item.example_text}</p>` : ""}
+          ${item.summary_text ? `<h4>Rangkuman</h4><p>${item.summary_text}</p>` : ""}
+        </article>`).join("")}`;
+      frame.insertAdjacentElement("afterend", content);
+      status.textContent = "Modul berhasil dibuka dari penyimpanan offline.";
+      return;
+    }
+
     const blob = await response.blob();
     if (blob.type !== "application/pdf" || new TextDecoder().decode(await blob.slice(0, 5).arrayBuffer()) !== "%PDF-") {
       status.textContent = "File tersimpan bukan PDF yang valid.";

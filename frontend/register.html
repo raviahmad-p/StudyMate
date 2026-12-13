@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daftar Akun Baru - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/auth.css?v=15" />
 </head>
-<body>
+<body class="login-page register-page">
   <div class="auth-wrapper">
     <!-- Sisi Kiri -->
     <section class="auth-left">
@@ -21,8 +24,8 @@
       <div class="auth-hero">
         <h2>Belajar Lebih Mudah,<br />Pintar Lebih Cepat</h2>
         <p>
-          StudyMate hadir untuk menemani perjalanan belajarmu dengan materi interaktif,
-          kuis seru, dan fitur lengkap lainnya.
+          StudyMate Hadir untuk Menemani Perjalanan Belajarmu dengan Materi Interaktif,
+          Kuis Seru, dan Fitur Lengkap Lainnya.
         </p>
       </div>
 
@@ -39,14 +42,14 @@
           <div class="highlight-badge">📘</div>
           <div>
             <strong>Materi Interaktif</strong>
-            <small>Video, modul, gambar</small>
+            <small>Video, Modul, Gambar</small>
           </div>
         </div>
         <div class="highlight-item">
           <div class="highlight-badge">✅</div>
           <div>
             <strong>Kuis &amp; Evaluasi</strong>
-            <small>Uji pemahamanmu</small>
+            <small>Uji Pemahamanmu</small>
           </div>
         </div>
         <div class="highlight-item">
@@ -62,8 +65,8 @@
     <!-- Sisi Kanan -->
     <section class="auth-right">
       <div class="auth-form-box">
-        <h2>Daftar akun baru</h2>
-        <p class="auth-subtitle">Lengkapi data dibawah untuk membuat akun StudyMate</p>
+        <h2>Daftar Akun Baru</h2>
+        <p class="auth-subtitle">Lengkapi Data Dibawah Untuk Membuat Akun StudyMate</p>
 
         <form id="registerForm">
           <div class="form-group">
@@ -91,29 +94,47 @@
           </div>
 
           <div class="form-group">
-            <label for="regPassword">Kata sandi</label>
-            <input
-              type="password"
-              id="regPassword"
-              name="password"
-              class="form-control"
-              placeholder="Masukan Kata sandi (minimal 8 karakter)"
-              minlength="8"
-              required
-            />
+            <label for="regPassword">Kata Sandi</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                class="form-control"
+                placeholder="Masukan Kata sandi (minimal 8 karakter)"
+                minlength="8"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-target="regPassword"
+                aria-label="Tampilkan kata sandi"
+                aria-pressed="false"
+              >Tampilkan</button>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="regConfirmPassword">Ulangi Kata sandi</label>
-            <input
-              type="password"
-              id="regConfirmPassword"
-              name="confirm_password"
-              class="form-control"
-              placeholder="Ulangi Kata sandi"
-              minlength="8"
-              required
-            />
+            <label for="regConfirmPassword">Ulangi Kata Sandi</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="regConfirmPassword"
+                name="confirm_password"
+                class="form-control"
+                placeholder="Ulangi Kata sandi"
+                minlength="8"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-target="regConfirmPassword"
+                aria-label="Tampilkan ulangi kata sandi"
+                aria-pressed="false"
+              >Tampilkan</button>
+            </div>
           </div>
 
           <button type="submit" class="btn-submit">Daftar</button>
@@ -122,9 +143,8 @@
 
         <div class="divider-or">atau</div>
 
-        <button type="button" class="btn-google" onclick="alert('Daftar dengan Google tersedia pada versi produksi.');">
-          <strong style="color:#ea4335;">G</strong> Daftar dengan Google
-        </button>
+        <div id="googleSignInButton" class="google-signin-container"></div>
+        <p id="googleMessage" class="status-message"></p>
 
         <p class="auth-switch">
           Sudah punya akun? <a href="index.html" class="link-primary">Masuk di sini</a>
@@ -133,7 +153,10 @@
     </section>
   </div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/register.js"></script>
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/js/api.js?v=2"></script>
+  <script src="assets/js/register.js?v=3"></script>
+  <script src="assets/js/google-auth.js?v=4"></script>
 </body>
 </html>

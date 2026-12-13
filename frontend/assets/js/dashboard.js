@@ -1,7 +1,18 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const menuBtn = document.getElementById("profileMenuBtn");
   const dropdown = document.getElementById("profileDropdown");
-  const apiBase = typeof API_BASE !== "undefined" ? API_BASE : "/StudyMate/StudyMate-main/backend/api";
+  const apiBase =
+    typeof API_BASE !== "undefined"
+      ? API_BASE
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
 
   if (menuBtn && dropdown) {
     menuBtn.addEventListener("click", (event) => {
@@ -33,11 +44,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("progressDetailLabel").textContent =
       `Materi selesai: ${stats.studied_materials}/${stats.total_materials}`;
     document.getElementById("progressBarFill").style.width = `${stats.progress_percent}%`;
-    document.getElementById("dashboardMaterialsCount").textContent = stats.total_materials;
-    document.getElementById("dashboardNotesCount").textContent = stats.notes;
-    document.getElementById("dashboardQuizCount").textContent = stats.quiz_attempts;
-    document.getElementById("dashboardAverageScore").textContent =
-      stats.quiz_average === null ? "Belum ada nilai" : `${stats.quiz_average}/100`;
+    [
+      ["dashboardMaterialsCount", stats.total_materials],
+      ["dashboardNotesCount", stats.notes],
+      ["dashboardQuizCount", stats.quiz_attempts],
+      [
+        "dashboardAverageScore",
+        stats.quiz_average === null ? "Belum ada nilai" : `${stats.quiz_average}/100`
+      ]
+    ].forEach(([elementId, value]) => {
+      const element = document.getElementById(elementId);
+      if (element) element.textContent = value;
+    });
 
     if (upcoming.length) {
       schedules.innerHTML = upcoming.map((item) => `

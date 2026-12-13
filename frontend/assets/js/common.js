@@ -1,5 +1,26 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const apiBase = typeof API_BASE !== "undefined" ? API_BASE : "/StudyMate/StudyMate-main/backend/api";
+  const menuBtn = document.getElementById("profileMenuBtn");
+  const dropdown = document.getElementById("profileDropdown");
+  if (menuBtn && dropdown) {
+    menuBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      dropdown.classList.toggle("open");
+    });
+    document.addEventListener("click", () => dropdown.classList.remove("open"));
+  }
+
+  const apiBase =
+    typeof API_BASE !== "undefined"
+      ? API_BASE
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
 
   try {
     const response = await fetch(`${apiBase}/me.php`, { credentials: "include" });
@@ -30,7 +51,29 @@ document.addEventListener("DOMContentLoaded", async () => {
       element.textContent = user.name;
     });
     document.querySelectorAll(".avatar-badge").forEach((element) => {
-      element.textContent = initials || "SM";
+      const photoPath = user.profile_photo || "";
+      let photoUrl = "";
+      if (photoPath) {
+        if (/^https?:\/\//i.test(photoPath)) {
+          photoUrl = photoPath;
+        } else {
+          const frontendIndex = window.location.pathname.indexOf("/frontend/");
+          const appBasePath = frontendIndex >= 0
+            ? window.location.pathname.slice(0, frontendIndex)
+            : "";
+          photoUrl = `${appBasePath}/${String(photoPath).replace(/^\/+/, "")}`;
+        }
+      }
+
+      if (photoUrl) {
+        element.textContent = "";
+        element.style.backgroundImage = `url("${photoUrl}")`;
+        element.style.backgroundSize = "cover";
+        element.style.backgroundPosition = "center";
+      } else {
+        element.textContent = initials || "SM";
+        element.style.removeProperty("background-image");
+      }
     });
     document.querySelectorAll(".profile-meta small").forEach((element) => {
       element.textContent = user.role || "Mahasiswa";

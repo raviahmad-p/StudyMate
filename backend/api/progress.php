@@ -13,19 +13,38 @@ $userId = (int)$_SESSION['user_id'];
 try {
     $pdo = getDbConnection();
     $materialsStmt = $pdo->prepare(
-        'SELECT m.id, m.code, m.title, m.category, p.studied_at
+        'SELECT m.id, m.code, m.title, m.category, p.studied_at,
+                COUNT(DISTINCT s.id) AS submaterial_count,
+                COUNT(DISTINCT sp.submaterial_id) AS submaterial_completed
          FROM materials m
          LEFT JOIN material_progress p ON p.material_id = m.id AND p.user_id = :progress_user
+         LEFT JOIN material_submaterials s ON s.material_id = m.id
+         LEFT JOIN submaterial_progress sp
+           ON sp.submaterial_id = s.id AND sp.user_id = :subprogress_user
          WHERE m.user_id IS NULL OR m.user_id = :owner_id
+         GROUP BY m.id, m.code, m.title, m.category, p.studied_at
          ORDER BY m.id ASC'
     );
-    $materialsStmt->execute(['progress_user' => $userId, 'owner_id' => $userId]);
+    $materialsStmt->execute([
+        'progress_user' => $userId,
+        'subprogress_user' => $userId,
+        'owner_id' => $userId,
+    ]);
     $materials = $materialsStmt->fetchAll();
 
     $studiedCount = 0;
+    $submaterialTotal = 0;
+    $submaterialCompleted = 0;
     foreach ($materials as &$material) {
         $material['is_studied'] = $material['studied_at'] !== null;
-        if ($material['is_studied']) {
+        $material['submaterial_count'] = (int)$material['submaterial_count'];
+        $material['submaterial_completed'] = (int)$material['submaterial_completed'];
+        $material['progress_percent'] = $material['submaterial_count'] > 0
+            ? (int)round(($material['submaterial_completed'] / $material['submaterial_count']) * 100)
+            : 0;
+        $submaterialTotal += $material['submaterial_count'];
+        $submaterialCompleted += $material['submaterial_completed'];
+        if ($material['submaterial_count'] > 0 && $material['submaterial_completed'] === $material['submaterial_count']) {
             $studiedCount++;
         }
     }
@@ -50,7 +69,9 @@ try {
             'stats' => [
                 'total_materials' => $totalMaterials,
                 'studied_materials' => $studiedCount,
-                'progress_percent' => $totalMaterials > 0 ? (int)round(($studiedCount / $totalMaterials) * 100) : 0,
+                'progress_percent' => $submaterialTotal > 0 ? (int)round(($submaterialCompleted / $submaterialTotal) * 100) : 0,
+                'submaterial_total' => $submaterialTotal,
+                'submaterial_completed' => $submaterialCompleted,
                 'quiz_attempts' => (int)$quizStats['attempts'],
                 'quiz_average' => $quizStats['average_score'] === null ? null : (int)$quizStats['average_score'],
             ],

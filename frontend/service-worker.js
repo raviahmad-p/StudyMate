@@ -1,4 +1,4 @@
-const SHELL_CACHE = "studymate-app-shell-v2";
+const SHELL_CACHE = "studymate-app-shell-v5";
 const APP_SHELL = [
   "./dashboard.html",
   "./materi.html",

@@ -8,6 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const contentInput = document.getElementById("noteContentInput");
   const saveButton = document.getElementById("saveNoteBtn");
   const newButton = document.getElementById("newNoteBtn");
+  const editorPanel = document.getElementById("notesEditorPanel");
+  const cancelNewButton = document.getElementById("cancelNewNoteBtn");
   const saveStatus = document.getElementById("noteSaveStatus");
   const deleteDialog = document.getElementById("deleteNoteDialog");
   const cancelDeleteButton = document.getElementById("cancelDeleteNoteBtn");
@@ -47,6 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
     saveStatus.textContent = note && note.updated_at
       ? `Terakhir diperbarui: ${new Date(note.updated_at.replace(" ", "T")).toLocaleString()}`
       : "";
+  }
+
+  if (editorPanel) {
+    editorPanel.hidden = true;
   }
 
   function getPreview(content) {
@@ -170,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!note) return;
     activeNoteId = note.id;
     setEditor(note);
+    if (editorPanel) editorPanel.hidden = true;
     renderNotesList();
   }
 
@@ -191,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         activeNoteId = null;
         setEditor(null);
+        if (editorPanel) editorPanel.hidden = true;
       }
       renderNotesList();
     } catch (error) {
@@ -258,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderNotesList();
       saveStatus.textContent = "✓ Catatan tersimpan";
       setStatus("");
+      if (editorPanel) editorPanel.hidden = true;
     } catch (error) {
       handleApiError(error);
     } finally {
@@ -268,10 +277,19 @@ document.addEventListener("DOMContentLoaded", () => {
   newButton.addEventListener("click", () => {
     activeNoteId = null;
     setEditor({ title: "", tag: "Umum", material_id: null, content: "" });
+    if (editorPanel) editorPanel.hidden = false;
     renderNotesList();
     setStatus("Tulis judul dan isi catatan, lalu simpan.");
     titleInput.focus();
   });
+
+  if (cancelNewButton) {
+    cancelNewButton.addEventListener("click", () => {
+      activeNoteId = null;
+      setEditor(null);
+      setStatus("");
+    });
+  }
 
   searchInput.addEventListener("input", (event) => {
     noteKeyword = event.target.value;

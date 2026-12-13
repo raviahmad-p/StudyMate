@@ -5,7 +5,15 @@ const StudyMateAPI = {
         ? STUDYMATE_CONFIG.apiBaseUrl
         : typeof API_BASE_URL !== "undefined"
           ? API_BASE_URL
-          : "/StudyMate/StudyMate-main/backend/api";
+          : (() => {
+              const frontendSegmentIndex =
+                window.location.pathname.indexOf("/frontend/");
+              const appBasePath =
+                frontendSegmentIndex >= 0
+                  ? window.location.pathname.slice(0, frontendSegmentIndex)
+                  : "";
+              return `${appBasePath}/backend/api`;
+            })();
 
     const cleanEndpoint = endpoint.replace(/^\/+/, "");
     const url = `${base.replace(/\/+$/, "")}/${cleanEndpoint}`;

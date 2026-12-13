@@ -7,7 +7,15 @@
     if (navigator.onLine) {
       const base = typeof API_BASE !== "undefined"
         ? API_BASE
-        : "/StudyMate/StudyMate-main/backend/api";
+        : (() => {
+            const frontendSegmentIndex =
+              window.location.pathname.indexOf("/frontend/");
+            const appBasePath =
+              frontendSegmentIndex >= 0
+                ? window.location.pathname.slice(0, frontendSegmentIndex)
+                : "";
+            return `${appBasePath}/backend/api`;
+          })();
       const response = await fetch(`${base.replace(/\/+$/, "")}/me.php`, { credentials: "same-origin" });
       if (response.status === 401) {
         window.location.replace("index.html");
@@ -29,7 +37,15 @@
     const userId = await initializeUser();
     const base = typeof API_BASE !== "undefined"
       ? API_BASE
-      : "/StudyMate/StudyMate-main/backend/api";
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
     return `${base.replace(/\/+$/, "")}/download-material.php?id=${encodeURIComponent(id)}&offline_user=${encodeURIComponent(userId)}`;
   }
 
@@ -160,10 +176,70 @@
   }
 
   async function removeMaterial(id) {
-    const url = await getApiUrl(id);
     const cache = await getCache();
-    await cache.delete(url);
-    await storeMaterials((await getStoredMaterials()).filter((item) => String(item.id) !== String(id)));
+    const stored = await getStoredMaterials();
+    const item = stored.find((entry) => String(entry.id) === String(id));
+    if (item && item.url) {
+      await cache.delete(item.url);
+    } else {
+      await cache.delete(await getApiUrl(id));
+    }
+    await storeMaterials(stored.filter((entry) => String(entry.id) !== String(id)));
+  }
+
+  async function saveOfflineMaterial(material) {
+    await initializeUser();
+    const cache = await getCache();
+    const frontendIndex = window.location.pathname.indexOf("/frontend/");
+    const appBasePath = frontendIndex >= 0
+      ? window.location.pathname.slice(0, frontendIndex)
+      : "";
+    const url = `${window.location.origin}${appBasePath}/frontend/offline-module-${material.id}.json`;
+    const payload = JSON.stringify({
+      id: material.id,
+      title: material.title,
+      summary: material.summary || material.about || "",
+      submaterials: material.submaterials || [],
+      topics: material.topics || [],
+      downloadedAt: new Date().toISOString()
+    });
+    await cache.put(url, new Response(payload, {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    }));
+    const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
+    materials.push({
+      id: material.id,
+      title: material.title,
+      url,
+      kind: "module",
+      downloadedAt: new Date().toISOString()
+    });
+    await storeMaterials(materials);
+  }
+
+  async function savePdfOffline(material, blob) {
+    await initializeUser();
+    const url = await getApiUrl(material.id);
+    const cache = await getCache();
+    await cache.put(url, new Response(blob.slice(0), {
+      status: 200,
+      headers: { "Content-Type": "application/pdf" }
+    }));
+    const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
+    materials.push({
+      id: material.id,
+      title: material.title,
+      url,
+      kind: "pdf",
+      downloadedAt: new Date().toISOString()
+    });
+    await storeMaterials(materials);
+  }
+
+  async function isOfflineMaterial(id) {
+    const materials = await getStoredMaterials();
+    return materials.some((item) => String(item.id) === String(id));
   }
 
   function viewerUrl(id) {
@@ -182,6 +258,9 @@
     hasMaterial,
     listDownloadedMaterials,
     removeMaterial,
+    saveOfflineMaterial,
+    savePdfOffline,
+    isOfflineMaterial,
     viewerUrl,
     registerServiceWorker
   };

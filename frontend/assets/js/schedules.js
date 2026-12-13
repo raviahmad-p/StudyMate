@@ -1,5 +1,16 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const apiBase = typeof API_BASE !== "undefined" ? API_BASE : "/StudyMate/StudyMate-main/backend/api";
+  const apiBase =
+    typeof API_BASE !== "undefined"
+      ? API_BASE
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
   const dialog = document.getElementById("scheduleDialog");
   const form = document.getElementById("scheduleForm");
   const materialSelect = document.getElementById("scheduleMaterial");
@@ -68,7 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     scheduleItems.innerHTML = list.map((item) => `
       <article class="activity-row schedule-record">
-        <div class="schedule-record-info">
+        <div class="schedule-record-info" data-time="${escapeHtml((item.study_time || '').slice(0,5))}">
           <strong>${escapeHtml(item.material_title)} · ${escapeHtml(item.title)}</strong>
           <span>${escapeHtml(item.study_date)} · ${escapeHtml(item.study_time)}${item.description ? ` · ${escapeHtml(item.description)}` : ""}</span>
         </div>

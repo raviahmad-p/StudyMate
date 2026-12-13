@@ -23,7 +23,9 @@
 
 body.app-body {
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  background: var(--bg-page);
+  background:
+    linear-gradient(rgba(245, 249, 255, 0.12), rgba(245, 249, 255, 0.12)),
+    url("../img/studymate-background.jpg") center / cover fixed no-repeat;
   color: var(--text-main);
   line-height: 1.5;
 }

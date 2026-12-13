@@ -12,8 +12,19 @@ if (empty($_SESSION['user_id'])) {
 
 try {
     $pdo = getDbConnection();
+    $userColumns = $pdo->query('SHOW COLUMNS FROM users')->fetchAll();
+    $hasProfilePhoto = false;
+    foreach ($userColumns as $column) {
+        if (($column['Field'] ?? '') === 'profile_photo') {
+            $hasProfilePhoto = true;
+            break;
+        }
+    }
+    if (!$hasProfilePhoto) {
+        $pdo->exec("ALTER TABLE users ADD COLUMN profile_photo VARCHAR(255) NULL DEFAULT NULL");
+    }
     $stmt = $pdo->prepare(
-        'SELECT id, name, email, role, prodi, campus, progress_percent, completed_materials, target_materials
+        'SELECT id, name, email, role, prodi, campus, profile_photo, progress_percent, completed_materials, target_materials
          FROM users WHERE id = :id LIMIT 1'
     );
     $stmt->execute(['id' => (int)$_SESSION['user_id']]);

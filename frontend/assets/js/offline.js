@@ -1,12 +1,15 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const list = document.getElementById("offlineMaterialsList");
   const status = document.getElementById("offlineStatus");
-  const count = document.getElementById("offlineCount");
+  const count = document.querySelector(".offline-list-title");
 
   try {
     await StudyMateDownloads.registerServiceWorker();
     const materials = await StudyMateDownloads.listDownloadedMaterials();
-    count.textContent = `File tersimpan (${materials.length})`;
+    if (count) count.textContent = `File tersimpan (${materials.length})`;
+    if (materials.length > 0 && status) {
+      status.textContent = "✓ Materi siap digunakan offline";
+    }
 
     if (materials.length === 0) {
       list.textContent = "Belum ada materi yang tersimpan. Unduh PDF dari halaman Materi Belajar saat online.";
@@ -18,13 +21,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       card.className = "quiz-row-card";
 
       const info = document.createElement("div");
+      info.className = "offline-file-info";
+      const badge = document.createElement("span");
+      badge.className = "offline-pdf-badge";
+      badge.textContent = "PDF";
+      const copy = document.createElement("div");
+      copy.className = "offline-file-copy";
       const title = document.createElement("strong");
-      title.style.fontSize = "0.96rem";
       title.textContent = material.title;
       const date = document.createElement("div");
-      date.style.cssText = "font-size:0.82rem;color:var(--text-muted);margin-top:3px;";
-      date.textContent = `PDF tersimpan ${new Date(material.downloadedAt).toLocaleString()}`;
-      info.append(title, date);
+      date.className = "offline-file-date";
+      const savedDate = material.downloadedAt ? new Date(material.downloadedAt) : null;
+      date.textContent = savedDate && !Number.isNaN(savedDate.getTime())
+        ? `PDF • Tersimpan ${savedDate.toLocaleDateString("id-ID")} ${savedDate.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}`
+        : "PDF • Tersimpan offline";
+      copy.append(title, date);
+      info.append(badge, copy);
 
       const actions = document.createElement("div");
       actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
@@ -43,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           await StudyMateDownloads.removeMaterial(material.id);
           card.remove();
           const remaining = await StudyMateDownloads.listDownloadedMaterials();
-          count.textContent = `File tersimpan (${remaining.length})`;
+          if (count) count.textContent = `File tersimpan (${remaining.length})`;
           if (remaining.length === 0) {
             list.textContent = "Belum ada materi yang tersimpan. Unduh PDF dari halaman Materi Belajar saat online.";
           }

@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Masuk - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/auth.css?v=14" />
 </head>
-<body>
+<body class="login-page">
   <div class="auth-wrapper">
     <!-- Sisi Kiri -->
     <section class="auth-left">
@@ -39,7 +42,7 @@
           <div class="highlight-badge">📘</div>
           <div>
             <strong>Materi Interaktif</strong>
-            <small>Video, modul, gambar</small>
+            <small>Video, Modul, Gambar</small>
           </div>
         </div>
         <div class="highlight-item">
@@ -63,12 +66,12 @@
     <section class="auth-right">
       <div class="auth-form-box">
         <span class="welcome-pill">SELAMAT DATANG</span>
-        <h2>Masuk ke Study Mate</h2>
+        <h2>Masuk ke Study<span>Mate</span></h2>
         <p class="auth-subtitle">Yuk, lanjutkan progres belajar mu hari ini!</p>
 
         <form id="loginForm">
           <div class="form-group">
-            <label for="loginEmail">Email mahasiswa</label>
+            <label for="loginEmail">Email Mahasiswa</label>
             <input
               type="email"
               id="loginEmail"
@@ -80,7 +83,7 @@
           </div>
 
           <div class="form-group">
-            <label for="loginPassword">Kata sandi</label>
+            <label for="loginPassword">Kata Sandi</label>
             <input
               type="password"
               id="loginPassword"
@@ -94,10 +97,10 @@
           <div class="form-row-between">
             <label class="remember-label">
               <input type="checkbox" id="rememberMe" />
-              <span>Ingat saya</span>
+              <span>Ingat Saya</span>
             </label>
             <a href="#" class="link-primary" onclick="alert('Hubungi admin kampus untuk reset kata sandi.'); return false;">
-              Lupa Kata sandi?
+              Lupa Kata Sandi?
             </a>
           </div>
 
@@ -106,19 +109,21 @@
         </form>
 
         <p class="auth-switch">
-          Belum punya akun? <a href="register.html" class="link-primary">Daftar sekarang</a>
+          Belum Punya Akun? <a href="register.html" class="link-primary">Daftar sekarang</a>
         </p>
 
         <div class="divider-or">atau</div>
 
-        <button type="button" class="btn-google" onclick="alert('Login Google tersedia pada versi produksi.');">
-          <strong style="color:#ea4335;">G</strong> Masuk dengan Google
-        </button>
+        <div id="googleSignInButton" class="google-signin-container"></div>
+        <p id="googleMessage" class="status-message"></p>
       </div>
     </section>
   </div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/login.js"></script>
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/js/api.js?v=3"></script>
+  <script src="assets/js/login.js?v=3"></script>
+  <script src="assets/js/google-auth.js?v=4"></script>
 </body>
 </html>

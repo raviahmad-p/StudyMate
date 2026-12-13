@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1d63ff" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Materi Belajar - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=36" />
 </head>
-<body>
+<body class="app-page materi-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -21,47 +21,54 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item active">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item active"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
 
       <div class="sidebar-quote">
-        Belajar lebih mudah, selangkah demi selangkah.
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar Lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <input
-          type="search"
-          id="materiSearch"
-          class="topbar-search"
-          placeholder="Cari materi atau mata kuliah..."
-        />
-        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
-          <div class="avatar-badge">SM</div>
-          <div class="profile-meta">
-            <strong>Mahasiswa</strong>
-            <small>StudyMate</small>
+        <span class="topbar-breadcrumb">Ruang kerja / Materi Belajar</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta">
+              <strong id="topbarUserName">Mahasiswa</strong>
+              <small id="topbarUserRole">Mahasiswa</small>
+            </div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item">
+              <span class="dropdown-icon profile-icon" aria-hidden="true"></span>
+              <span>Profil Saya</span>
+            </a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn">
+              <span class="dropdown-icon logout-icon" aria-hidden="true"></span>
+              <span>Log Out</span>
+            </button>
           </div>
-        </a>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / 04-Materi Belajar</div>
+        <div class="breadcrumb-bar">Ruang kerja / Materi Belajar</div>
         <div class="page-header-row">
           <div class="page-greeting" style="margin:0;">
             <h1>Materi Belajar</h1>
-            <p style="margin:0;">Materi pendamping mata kuliah Sistem Informasi</p>
+            <p style="margin:0;">Temukan Materi Yang Kamu Butuhkan</p>
           </div>
-          <a href="offline.html" class="btn-outline-primary" style="text-decoration:none;">Materi Offline</a>
         </div>
 
         <p id="materiStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;"></p>
@@ -70,7 +77,16 @@
           <button type="button" class="filter-pill active" data-filter="Semua">Semua</button>
         </div>
 
-        <div class="materi-grid" id="materiGrid"></div>
+        <div class="materi-grid" id="materiGrid">
+          <a href="detail-materi.html?id=1" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg></span><div class="materi-card-copy"><h3>Konsep Dasar Sistem Informasi</h3><p class="materi-meta">Konsep • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=2" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="4"/><path d="M8 20h32M16 20v16M24 20v16M32 20v16"/></svg></span><div class="materi-card-copy"><h3>Sistem Informasi untuk Bisnis</h3><p class="materi-meta">Bisnis • 4 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=3" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 0 34M24 7a17 17 0 0 0 0 34M7 24h34"/></svg></span><div class="materi-card-copy"><h3>Software Development Life Cycle (SDLC)</h3><p class="materi-meta">Perencanaan • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=4" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><path d="M10 38V12h28v26H10zM16 38V18h16v20M21 18v-6h6v6"/></svg></span><div class="materi-card-copy"><h3>Perencanaan dan Proposal Proyek</h3><p class="materi-meta">Perencanaan • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=5" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="10"/><path d="M27 27l10 10M20 15v10M15 20h10"/></svg></span><div class="materi-card-copy"><h3>Analisis Kebutuhan Sistem</h3><p class="materi-meta">Analisis • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=6" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="12" rx="3"/><rect x="8" y="27" width="32" height="12" rx="3"/><path d="M24 21v6M14 15h20M14 33h20"/></svg></span><div class="materi-card-copy"><h3>Data Flow Diagram (DFD)</h3><p class="materi-meta">Basis Data • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=7" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><path d="M21 14h6M33 21v6M21 34h6"/></svg></span><div class="materi-card-copy"><h3>Entity Relationship Diagram (ERD)</h3><p class="materi-meta">Basis Data • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=8" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="24" rx="3"/><path d="M17 39h14M24 34v5M15 17h18M15 23h11"/></svg></span><div class="materi-card-copy"><h3>Implementasi dan Pengujian Sistem</h3><p class="materi-meta">Desain • 5 submateri • PDF</p></div></a>
+        </div>
       </main>
     </div>
   </div>
@@ -78,6 +94,6 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/material-downloads.js"></script>
-  <script src="assets/js/materi.js"></script>
+  <script src="assets/js/materi.js?v=27"></script>
 </body>
 </html>

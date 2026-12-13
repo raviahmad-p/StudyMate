@@ -55,6 +55,7 @@ $requiredUserColumns = [
     'role' => "VARCHAR(50) NOT NULL DEFAULT 'Mahasiswa'",
     'prodi' => "VARCHAR(120) DEFAULT 'Teknik Informatika'",
     'campus' => "VARCHAR(150) DEFAULT 'Institut Teknologi Indonesia'",
+    'profile_photo' => 'VARCHAR(255) NULL DEFAULT NULL',
     'progress_percent' => 'INT UNSIGNED NOT NULL DEFAULT 0',
     'completed_materials' => 'INT UNSIGNED NOT NULL DEFAULT 0',
     'target_materials' => 'INT UNSIGNED NOT NULL DEFAULT 0',

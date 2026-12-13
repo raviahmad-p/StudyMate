@@ -3,15 +3,38 @@ document.addEventListener("DOMContentLoaded", async () => {
   const status = document.getElementById("materiStatus");
   const filterContainer = document.getElementById("categoryFilters");
   const search = document.getElementById("materiSearch");
-  const apiBase = typeof API_BASE !== "undefined" ? API_BASE : "/StudyMate/StudyMate-main/backend/api";
+  const apiBase =
+    typeof API_BASE !== "undefined"
+      ? API_BASE
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
   let materials = [];
   let activeCategory = "Semua";
   let keyword = "";
   let downloadedIds = new Set();
 
+
   const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char]));
+
+  const moduleIcons = {
+    "MODUL-01": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg>',
+    "MODUL-02": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="24" rx="4"/><path d="M8 20h32M16 20v16M24 20v16M32 20v16"/></svg>',
+    "MODUL-03": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 0 34M24 7a17 17 0 0 0 0 34M7 24h34"/></svg>',
+    "MODUL-04": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V12h28v26H10zM16 38V18h16v20M21 18v-6h6v6"/></svg>',
+    "MODUL-05": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="10"/><path d="M27 27l10 10M20 15v10M15 20h10"/></svg>',
+    "MODUL-06": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="12" rx="3"/><rect x="8" y="27" width="32" height="12" rx="3"/><path d="M24 21v6M14 15h20M14 33h20"/></svg>',
+    "MODUL-07": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><path d="M21 14h6M33 21v6M21 34h6"/></svg>',
+    "MODUL-08": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="24" rx="3"/><path d="M17 39h14M24 34v5M15 17h18M15 23h11"/></svg>'
+  };
 
   async function loadMaterials() {
     const response = await fetch(`${apiBase}/materials.php`, { credentials: "include" });
@@ -58,35 +81,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     grid.innerHTML = filtered.map((item) => {
-      const downloaded = downloadedIds.has(String(item.id));
       const title = escapeHtml(item.title);
       const category = escapeHtml(item.category);
-      const summary = escapeHtml(item.summary || "Deskripsi materi belum tersedia.");
-      const fileButton = item.has_file
-        ? `<button type="button" class="btn-primary download-material-btn" data-material-id="${item.id}">${downloaded ? "✓ Tersimpan offline" : "⬇️ Download PDF"}</button>`
-        : '<button type="button" class="btn-primary" disabled title="PDF belum tersedia">PDF belum tersedia</button>';
-
+      const subCount = Number(item.submaterial_count || 0);
+      const visualCategory = {
+        "MODUL-01": "Konsep",
+        "MODUL-02": "Bisnis",
+        "MODUL-03": "Perencanaan",
+        "MODUL-04": "Perencanaan",
+        "MODUL-05": "Analisis",
+        "MODUL-06": "Basis Data",
+        "MODUL-07": "Basis Data",
+        "MODUL-08": "Desain"
+      }[item.code] || category || "Sistem Informasi";
       return `
-        <article class="materi-card">
-          <div class="materi-thumb">
-            <span style="font-size:0.72rem;font-weight:700;opacity:0.9;">${category || "SISTEM INFORMASI"}</span>
-            <strong style="font-size:0.95rem;">${escapeHtml(item.code || "Materi")}</strong>
+        <a href="detail-materi.html?id=${encodeURIComponent(item.id)}" class="materi-card">
+          <span class="materi-card-icon module-icon-${escapeHtml(item.code || "01")}">${moduleIcons[item.code] || moduleIcons["MODUL-01"]}</span>
+          <div class="materi-card-copy">
+            <h3>${title}</h3>
+            <p class="materi-meta">${escapeHtml(visualCategory)} • ${subCount} submateri • PDF</p>
           </div>
-          <div style="margin-top:12px;">
-            <span class="score-pill">${category || "Sistem Informasi"}</span>
-            <h3 style="margin-top:8px;">${title}</h3>
-            <p class="materi-meta">${summary}</p>
-            <p class="materi-meta">${item.is_studied ? "Sudah dipelajari" : "Belum dipelajari"}</p>
-          </div>
-          <div style="display:grid;gap:8px;">
-            <a href="detail-materi.html?id=${encodeURIComponent(item.id)}" class="btn-outline-primary" style="text-align:center;text-decoration:none;">Buka Materi</a>
-            ${fileButton}
-            <a href="${StudyMateDownloads.viewerUrl(item.id)}" class="btn-outline-primary offline-open-btn" style="text-align:center;text-decoration:none;${downloaded ? "" : "display:none;"}">Buka Offline</a>
-            <button type="button" class="btn-outline-primary material-progress-btn" data-material-id="${item.id}" data-studied="${item.is_studied ? "true" : "false"}">
-              ${item.is_studied ? "Tandai belum dipelajari" : "Tandai sudah dipelajari"}
-            </button>
-          </div>
-        </article>`;
+        </a>`;
     }).join("");
 
     grid.querySelectorAll(".download-material-btn").forEach((button) => {
@@ -136,10 +151,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  search.addEventListener("input", () => {
-    keyword = search.value.trim();
-    renderMaterials();
-  });
+  if (search) {
+    search.addEventListener("input", () => {
+      keyword = search.value.trim();
+      renderMaterials();
+    });
+  }
 
   try {
     await StudyMateDownloads.registerServiceWorker();

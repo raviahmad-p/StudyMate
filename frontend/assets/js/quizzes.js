@@ -1,5 +1,16 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const apiBase = typeof API_BASE !== "undefined" ? API_BASE : "/StudyMate/StudyMate-main/backend/api";
+  const apiBase =
+    typeof API_BASE !== "undefined"
+      ? API_BASE
+      : (() => {
+          const frontendSegmentIndex =
+            window.location.pathname.indexOf("/frontend/");
+          const appBasePath =
+            frontendSegmentIndex >= 0
+              ? window.location.pathname.slice(0, frontendSegmentIndex)
+              : "";
+          return `${appBasePath}/backend/api`;
+        })();
   const quizList = document.getElementById("quizList");
   const historyList = document.getElementById("quizHistory");
   const status = document.getElementById("quizStatus");
@@ -7,6 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const quizForm = document.getElementById("quizForm");
   let quizzes = [];
   let activeQuizId = null;
+  let activeModule = "Semua";
 
   const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -23,6 +35,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     return payload;
   }
 
+  function renderQuizList() {
+    const filtered = activeModule === "Semua"
+      ? quizzes
+      : quizzes.filter((quiz) => quiz.material_title === activeModule);
+    if (filtered.length) {
+      quizList.innerHTML = filtered.map((quiz) => `
+        <article class="quiz-row-card">
+          <div>
+            <strong>${escapeHtml(quiz.title)}</strong>
+            <div class="quiz-card-meta">${escapeHtml(quiz.material_title)} · ${escapeHtml(quiz.question_count)} soal${Number(quiz.duration_minutes) > 0 ? ` · ${escapeHtml(quiz.duration_minutes)} menit` : ""}</div>
+          </div>
+          <button type="button" class="btn-primary start-quiz-btn" data-id="${quiz.id}">${quiz.attempts > 0 ? "Lihat Hasil" : "Mulai Kuis"}</button>
+        </article>`).join("");
+      quizList.querySelectorAll(".start-quiz-btn").forEach((button) => {
+        button.addEventListener("click", () => startQuiz(button.dataset.id));
+      });
+    } else {
+      quizList.innerHTML = '<p class="empty-state">Belum ada kuis untuk modul yang dipilih.</p>';
+    }
+  }
+
   async function loadData() {
     const [quizPayload, historyPayload] = await Promise.all([
       request(`${apiBase}/quizzes.php`),
@@ -30,27 +63,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     ]);
     quizzes = quizPayload.data;
     const history = historyPayload.data;
+    const moduleFilter = document.getElementById("quizModuleFilter");
+    const modules = [...new Set(quizzes.map((quiz) => quiz.material_title).filter(Boolean))];
+    moduleFilter.innerHTML = [
+      '<button type="button" class="filter-pill active" data-module="Semua">Semua Modul</button>',
+      ...modules.map((moduleTitle) => `<button type="button" class="filter-pill" data-module="${escapeHtml(moduleTitle)}">${escapeHtml(moduleTitle)}</button>`)
+    ].join("");
+    moduleFilter.querySelectorAll(".filter-pill").forEach((button) => {
+      button.addEventListener("click", () => {
+        moduleFilter.querySelectorAll(".filter-pill").forEach((pill) => pill.classList.remove("active"));
+        button.classList.add("active");
+        activeModule = button.dataset.module;
+        renderQuizList();
+      });
+    });
     document.getElementById("availableQuizCount").textContent = quizzes.length;
     document.getElementById("completedQuizCount").textContent = history.length;
     document.getElementById("quizAverageScore").textContent = history.length
       ? `${Math.round(history.reduce((total, result) => total + Number(result.score), 0) / history.length)}/100`
       : "Belum ada nilai";
 
-    if (quizzes.length) {
-      quizList.innerHTML = quizzes.map((quiz) => `
-        <article class="quiz-row-card">
-          <div>
-            <strong>${escapeHtml(quiz.title)}</strong>
-            <div class="quiz-card-meta">${escapeHtml(quiz.material_title)} · ${escapeHtml(quiz.question_count)} soal${Number(quiz.duration_minutes) > 0 ? ` · ${escapeHtml(quiz.duration_minutes)} menit` : ""}</div>
-          </div>
-          <button type="button" class="btn-primary start-quiz-btn" data-id="${quiz.id}">Mulai Kuis</button>
-        </article>`).join("");
-      quizList.querySelectorAll(".start-quiz-btn").forEach((button) => {
-        button.addEventListener("click", () => startQuiz(button.dataset.id));
-      });
-    } else {
-      quizList.innerHTML = '<p class="empty-state">Belum ada kuis Sistem Informasi yang tersedia.</p>';
-    }
+    renderQuizList();
 
     if (history.length) {
       historyList.innerHTML = history.map((result) => `

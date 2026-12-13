@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catatan Belajar - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css?v=5" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=30" />
 </head>
-<body>
+<body class="app-page notes-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -19,67 +19,71 @@
         </div>
 
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item active">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item active"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
 
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
 
       <div class="sidebar-quote">
-        <img src="assets/img/mascot-ide.png" alt="Mascot StudyMate" class="sidebar-mascot-img" />
-        Belajar lebih mudah, selangkah demi selangkah.
+        <img src="assets/img/mascot-graduation.png" alt="Mascot StudyMate" class="sidebar-mascot-img" />
+        Belajar Lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <input
-          type="search"
-          id="noteSearch"
-          class="topbar-search"
-          placeholder="Cari catatan..."
-        />
-        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
-          <div class="avatar-badge">SM</div>
-          <div class="profile-meta">
-            <strong>Mahasiswa</strong>
-            <small>StudyMate</small>
+        <span class="topbar-breadcrumb">Ruang kerja / Catatan Belajar</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta">
+              <strong id="topbarUserName">Mahasiswa</strong>
+              <small id="topbarUserRole">Mahasiswa</small>
+            </div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
           </div>
-        </a>
+        </div>
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / 06-Catatan Belajar</div>
         <div class="page-header-row">
           <div class="page-greeting" style="margin:0;">
-            <h1>06- Catatan Belajar</h1>
-            <p style="margin:0;">Simpan ide penting dari setiap sesi belajar</p>
+            <h1>Catatan Belajar</h1>
+            <p style="margin:0;">Simpan Ide Penting dari Setiap Sesi Belajar</p>
           </div>
-          <button type="button" class="btn-primary" id="newNoteBtn">+ Catatan baru</button>
+          <button type="button" class="btn-primary" id="newNoteBtn">+ Catatan Baru</button>
         </div>
 
+        <input type="search" id="noteSearch" class="notes-search" placeholder="Cari catatan..." />
         <div class="notes-layout">
-          <section class="card-panel">
+          <section class="card-panel notes-list-panel">
             <p id="notesStatus" class="notes-status" role="status" aria-live="polite"></p>
             <div id="notesList"></div>
           </section>
 
-          <section class="card-panel">
+          <section class="card-panel notes-editor-panel" id="notesEditorPanel" hidden>
             <input type="text" id="noteTitleInput" class="note-editor-input" maxlength="180" placeholder="Judul catatan..." disabled />
             <input type="text" id="noteTagInput" class="note-editor-input" maxlength="100" placeholder="Topik Sistem Informasi" disabled />
-            <label for="noteMaterialSelect">Materi terkait (opsional)</label>
+            <label for="noteMaterialSelect">Materi Terkait (Opsional)</label>
             <select id="noteMaterialSelect" class="note-editor-input" disabled>
-              <option value="">Tidak terhubung ke materi</option>
+              <option value="">Tidak Terhubung ke Materi</option>
             </select>
             <textarea id="noteContentInput" class="note-editor-textarea" placeholder="Tulis poin penting catatan belajar di sini..." disabled></textarea>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
               <small id="noteSaveStatus" style="color:var(--text-muted);"></small>
-              <button type="button" class="btn-primary" id="saveNoteBtn" disabled>Simpan Catatan</button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-outline-primary" id="cancelNewNoteBtn">Batal</button>
+                <button type="button" class="btn-primary" id="saveNoteBtn" disabled>Simpan Catatan</button>
+              </div>
             </div>
           </section>
         </div>
@@ -89,7 +93,7 @@
 
   <dialog id="deleteNoteDialog" class="note-delete-dialog" aria-labelledby="deleteNoteTitle">
     <h2 id="deleteNoteTitle">Hapus Catatan</h2>
-    <p>Apakah Anda yakin ingin menghapus catatan ini?</p>
+    <p>Apakah Anda Yakin Ingin Menghapus Catatan Ini?</p>
     <div class="note-dialog-actions">
       <button type="button" class="btn-outline-primary" id="cancelDeleteNoteBtn">Batal</button>
       <button type="button" class="note-delete-confirm-btn" id="confirmDeleteNoteBtn">Hapus</button>
@@ -102,9 +106,9 @@
     <input type="text" id="editNoteTitleInput" class="note-editor-input" maxlength="180" required />
     <label for="editNoteTagInput">Topik / Mata kuliah</label>
     <input type="text" id="editNoteTagInput" class="note-editor-input" maxlength="100" />
-    <label for="editNoteMaterialSelect">Materi terkait (opsional)</label>
+    <label for="editNoteMaterialSelect">Materi Terkait (Opsional)</label>
     <select id="editNoteMaterialSelect" class="note-editor-input">
-      <option value="">Tidak terhubung ke materi</option>
+      <option value="">Tidak Terhubung ke Materi</option>
     </select>
     <label for="editNoteContentInput">Isi catatan</label>
     <textarea id="editNoteContentInput" class="note-editor-textarea" rows="8"></textarea>
@@ -118,6 +122,6 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/api.js"></script>
-  <script src="assets/js/notes.js?v=2"></script>
+  <script src="assets/js/notes.js?v=30"></script>
 </body>
 </html>

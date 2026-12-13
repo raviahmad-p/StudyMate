@@ -13,6 +13,10 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 try {
     $pdo = getDbConnection();
+    $roleStmt = $pdo->prepare('SELECT role FROM users WHERE id=:id LIMIT 1');
+    $roleStmt->execute(['id' => $userId]);
+    $role = (string)($roleStmt->fetchColumn() ?: 'Mahasiswa');
+    $canManageQuizzes = in_array(strtolower($role), ['admin', 'dosen', 'pengajar'], true);
 
     if ($method === 'GET') {
         if (isset($_GET['history'])) {
@@ -80,6 +84,55 @@ try {
 
     if ($method === 'POST') {
         $data = getJsonBody();
+        $action = trim((string)($data['action'] ?? ''));
+        if (in_array($action, ['create_quiz', 'update_quiz', 'delete_quiz'], true)) {
+            if (!$canManageQuizzes) {
+                sendJson(403, ['success' => false, 'message' => 'Hanya Admin/Dosen yang dapat mengelola kuis.']);
+            }
+            if ($action === 'create_quiz') {
+                $materialId = filter_var($data['material_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                $title = trim((string)($data['title'] ?? ''));
+                if ($materialId === false || $materialId === null || $title === '') {
+                    sendJson(400, ['success' => false, 'message' => 'Modul dan judul kuis wajib diisi.']);
+                }
+                $stmt = $pdo->prepare(
+                    'INSERT INTO quizzes (material_id, title, meta_info, total_questions, duration_minutes, is_published)
+                     VALUES (:material_id, :title, :meta_info, :total_questions, :duration_minutes, 1)'
+                );
+                $stmt->execute([
+                    'material_id' => $materialId,
+                    'title' => $title,
+                    'meta_info' => trim((string)($data['meta_info'] ?? '')),
+                    'total_questions' => max(0, (int)($data['total_questions'] ?? 0)),
+                    'duration_minutes' => max(0, (int)($data['duration_minutes'] ?? 15)),
+                ]);
+                sendJson(201, ['success' => true, 'message' => 'Kuis berhasil ditambahkan.', 'data' => ['id' => (int)$pdo->lastInsertId()]]);
+            }
+            if ($action === 'update_quiz') {
+                $quizId = filter_var($data['quiz_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                if ($quizId === false || $quizId === null) {
+                    sendJson(400, ['success' => false, 'message' => 'ID kuis tidak valid.']);
+                }
+                $stmt = $pdo->prepare(
+                    'UPDATE quizzes SET title=:title, meta_info=:meta_info, duration_minutes=:duration_minutes
+                     WHERE id=:id'
+                );
+                $stmt->execute([
+                    'title' => trim((string)($data['title'] ?? '')),
+                    'meta_info' => trim((string)($data['meta_info'] ?? '')),
+                    'duration_minutes' => max(0, (int)($data['duration_minutes'] ?? 15)),
+                    'id' => $quizId,
+                ]);
+                sendJson(200, ['success' => true, 'message' => 'Kuis berhasil diperbarui.']);
+            }
+            $quizId = filter_var($data['quiz_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($quizId === false || $quizId === null) {
+                sendJson(400, ['success' => false, 'message' => 'ID kuis tidak valid.']);
+            }
+            $stmt = $pdo->prepare('DELETE FROM quizzes WHERE id=:id');
+            $stmt->execute(['id' => $quizId]);
+            sendJson(200, ['success' => true, 'message' => 'Kuis berhasil dihapus.']);
+        }
         $quizId = filter_var($data['quiz_id'] ?? null, FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1],
         ]);

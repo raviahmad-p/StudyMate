@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kuis &amp; Nilai - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=29" />
 </head>
-<body>
+<body class="app-page quiz-page">
   <div class="app-shell">
     <aside class="sidebar">
       <div>
@@ -15,38 +15,49 @@
           <div><div class="brand-name">StudyMate</div><div class="brand-tagline">Teman Belajar Digitalmu</div></div>
         </div>
         <div class="nav-group-title">Menu Utama</div>
-        <a href="dashboard.html" class="nav-link-item">🏠 Dashboard</a>
-        <a href="materi.html" class="nav-link-item">📘 Materi Belajar</a>
-        <a href="catatan.html" class="nav-link-item">📝 Catatan</a>
-        <a href="kuis.html" class="nav-link-item active">✅ Kuis &amp; Nilai</a>
-        <a href="jadwal.html" class="nav-link-item">📅 Jadwal Belajar</a>
+        <a href="dashboard.html" class="nav-link-item"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="materi.html" class="nav-link-item"><span class="nav-icon">▤</span> Materi Belajar</a>
+        <a href="catatan.html" class="nav-link-item"><span class="nav-icon">▧</span> Catatan</a>
+        <a href="kuis.html" class="nav-link-item active"><span class="nav-icon">✓</span> Kuis &amp; Nilai</a>
+        <a href="jadwal.html" class="nav-link-item"><span class="nav-icon">▦</span> Jadwal Belajar</a>
         <div class="nav-group-title">Lainnya</div>
-        <a href="progres.html" class="nav-link-item">📈 Progres</a>
-        <a href="offline.html" class="nav-link-item">⬇️ Offline</a>
+        <a href="progres.html" class="nav-link-item"><span class="nav-icon">↗</span> Progres</a>
+        <a href="offline.html" class="nav-link-item"><span class="nav-icon">↓</span> Offline</a>
       </div>
-      <div class="sidebar-quote">Belajar lebih mudah, selangkah demi selangkah.</div>
+      <div class="sidebar-quote">
+        <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
+        Belajar lebih mudah, selangkah demi selangkah.
+      </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Evaluasi &amp; Hasil Belajar</span>
-        <a href="profile.html" class="profile-trigger" style="text-decoration:none;">
-          <div class="avatar-badge">SM</div>
-          <div class="profile-meta"><strong>Mahasiswa</strong><small>StudyMate</small></div>
-        </a>
+        <span class="topbar-breadcrumb">Ruang kerja / Kuis &amp; Nilai</span>
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-trigger" id="profileMenuBtn">
+            <div class="avatar-badge" id="topbarInitials">SM</div>
+            <div class="profile-meta"><strong id="topbarUserName">Mahasiswa</strong><small id="topbarUserRole">Mahasiswa</small></div>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="profile.html" class="dropdown-item"><span class="dropdown-icon profile-icon"></span><span>Profil Saya</span></a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><span class="dropdown-icon logout-icon"></span><span>Log Out</span></button>
+          </div>
+        </div>
       </header>
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / Kuis &amp; Nilai</div>
-        <div class="page-greeting"><h1>Kuis &amp; Nilai</h1><p>Uji pemahaman berdasarkan materi Sistem Informasi</p></div>
+        <div class="page-greeting"><h1>07 — Kuis &amp; Nilai</h1><p>Uji pemahaman dan lihat hasil belajar kamu</p></div>
         <p id="quizStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
         <div class="stats-3-grid">
           <div class="stat-box"><small>Kuis tersedia</small><strong id="availableQuizCount">—</strong></div>
           <div class="stat-box"><small>Nilai rata-rata</small><strong id="quizAverageScore">—</strong></div>
           <div class="stat-box"><small>Kuis selesai</small><strong id="completedQuizCount">—</strong></div>
         </div>
-        <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Daftar kuis</h3>
-        <div id="quizList" class="quiz-list"><p class="empty-state">Memuat kuis...</p></div>
-        <section class="card-panel" style="margin-top:20px;">
+        <h3 class="quiz-section-title">Daftar kuis</h3>
+        <div id="quizModuleFilter" class="filter-pills quiz-module-filter"></div>
+        <section class="quiz-list-panel">
+          <div id="quizList" class="quiz-list"><p class="empty-state">Memuat kuis...</p></div>
+        </section>
+        <section class="quiz-history-panel card-panel">
           <div class="card-panel-header"><h3>Riwayat nilai</h3></div>
           <div id="quizHistory" class="activity-list"><p class="empty-state">Memuat riwayat...</p></div>
         </section>
