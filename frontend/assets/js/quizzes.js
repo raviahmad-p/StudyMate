@@ -19,6 +19,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   let quizzes = [];
   let activeQuizId = null;
   let activeModule = "Semua";
+  let activeQuestions = [];
+  let activeAnswers = {};
+  let activeQuestionIndex = 0;
 
   const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -100,36 +103,89 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const payload = await request(`${apiBase}/quizzes.php?id=${encodeURIComponent(id)}`);
       activeQuizId = Number(payload.data.quiz.id);
+      activeQuestions = payload.data.questions;
+      activeAnswers = {};
+      activeQuestionIndex = 0;
       document.getElementById("quizDialogTitle").textContent = payload.data.quiz.title;
+      document.getElementById("quizDialogMeta").textContent =
+        `${payload.data.quiz.material_title || "Sistem Informasi"} · ${activeQuestions.length} SOAL`;
       document.getElementById("quizFormStatus").textContent = "";
       document.getElementById("quizResult").hidden = true;
       quizForm.hidden = false;
       document.getElementById("submitQuizBtn").disabled = false;
-      const letters = ["A", "B", "C", "D"];
-      document.getElementById("quizQuestions").innerHTML = payload.data.questions.map((question, index) => {
-        const options = letters.map((letter) => `
-          <label class="quiz-option">
-            <input type="radio" name="question-${question.id}" value="${letter}" required />
-            <span>${escapeHtml(question[`option_${letter.toLowerCase()}`])}</span>
-          </label>`).join("");
-        return `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question_text)}</legend>${options}</fieldset>`;
-      }).join("");
+      renderActiveQuestion();
+      document.body.classList.add("quiz-taking");
       dialog.showModal();
     } catch (error) {
       status.textContent = error.message || "Kuis gagal dibuka.";
     }
   }
 
+  function renderActiveQuestion() {
+    const question = activeQuestions[activeQuestionIndex];
+    if (!question) return;
+    const letters = ["A", "B", "C", "D"];
+    const options = letters.map((letter) => {
+      const isSelected = activeAnswers[question.id] === letter;
+      return `
+        <label class="quiz-option ${isSelected ? "selected" : ""}">
+          <input type="radio" name="question-${question.id}" value="${letter}" ${isSelected ? "checked" : ""} />
+          <span class="quiz-option-letter">${letter}</span>
+          <span class="quiz-option-text">${escapeHtml(question[`option_${letter.toLowerCase()}`])}</span>
+        </label>`;
+    }).join("");
+    document.getElementById("quizQuestions").innerHTML = `
+      <fieldset class="quiz-question">
+        <legend><span>Nomor ${activeQuestionIndex + 1}</span>${escapeHtml(question.question_text)}</legend>
+        <div class="quiz-options">${options}</div>
+      </fieldset>`;
+
+    document.querySelectorAll("#quizQuestions input[type='radio']").forEach((input) => {
+      input.addEventListener("change", () => {
+        activeAnswers[question.id] = input.value;
+        document.querySelectorAll("#quizQuestions .quiz-option").forEach((label) => label.classList.remove("selected"));
+        input.closest(".quiz-option").classList.add("selected");
+        document.getElementById("quizFormStatus").textContent = "";
+      });
+    });
+
+    const current = activeQuestionIndex + 1;
+    document.getElementById("quizProgressText").textContent = `${current} / ${activeQuestions.length}`;
+    document.getElementById("quizProgressBar").style.width = `${(current / activeQuestions.length) * 100}%`;
+    document.getElementById("previousQuizBtn").disabled = activeQuestionIndex === 0;
+    const isLast = activeQuestionIndex === activeQuestions.length - 1;
+    document.getElementById("nextQuizBtn").hidden = isLast;
+    document.getElementById("submitQuizBtn").hidden = !isLast;
+  }
+
+  document.getElementById("previousQuizBtn").addEventListener("click", () => {
+    if (activeQuestionIndex > 0) {
+      activeQuestionIndex--;
+      renderActiveQuestion();
+    }
+  });
+
+  document.getElementById("nextQuizBtn").addEventListener("click", () => {
+    const question = activeQuestions[activeQuestionIndex];
+    if (!activeAnswers[question.id]) {
+      document.getElementById("quizFormStatus").textContent = "Pilih satu jawaban sebelum melanjutkan.";
+      return;
+    }
+    if (activeQuestionIndex < activeQuestions.length - 1) {
+      activeQuestionIndex++;
+      renderActiveQuestion();
+    }
+  });
+
   quizForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const answers = {};
-    for (const question of document.querySelectorAll("#quizQuestions fieldset")) {
-      const selected = quizForm.querySelector(`input[name="${CSS.escape(question.querySelector("input").name)}"]:checked`);
-      if (!selected) {
-        document.getElementById("quizFormStatus").textContent = "Jawab semua soal sebelum mengirim kuis.";
-        return;
-      }
-      answers[selected.name.replace("question-", "")] = selected.value;
+    const unanswered = activeQuestions.filter((question) => !activeAnswers[question.id]);
+    if (unanswered.length) {
+      activeQuestionIndex = activeQuestions.findIndex((question) => !activeAnswers[question.id]);
+      renderActiveQuestion();
+      document.getElementById("quizFormStatus").textContent =
+        `Masih ada ${unanswered.length} soal yang belum dijawab.`;
+      return;
     }
 
     const submit = document.getElementById("submitQuizBtn");
@@ -138,27 +194,50 @@ document.addEventListener("DOMContentLoaded", async () => {
       const payload = await request(`${apiBase}/quizzes.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quiz_id: activeQuizId, answers })
+        body: JSON.stringify({ quiz_id: activeQuizId, answers: activeAnswers })
       });
       quizForm.hidden = true;
       document.getElementById("quizResult").hidden = false;
+      document.getElementById("quizScoreValue").textContent = payload.data.score;
       document.getElementById("quizResultMessage").textContent =
-        `Nilai kamu ${payload.data.score}/100 (${payload.data.correct_answers} dari ${payload.data.total_questions} jawaban benar).`;
+        payload.data.score >= 70 ? "Nilai Kamu Baik!" : "Terus Tingkatkan Pemahaman";
+      document.getElementById("quizResultSummary").textContent =
+        `${payload.data.correct_answers} dari ${payload.data.total_questions} jawaban benar`;
+
+      const wrongAnswers = payload.data.corrections.filter((item) => !item.is_correct);
+      document.getElementById("quizCorrectionList").innerHTML = wrongAnswers.length
+        ? `<h3>Jawaban yang perlu dikoreksi (${wrongAnswers.length})</h3>` + wrongAnswers.map((item) => {
+            const questionNumber = payload.data.corrections.indexOf(item) + 1;
+            return `
+              <article class="quiz-correction-item wrong">
+                <div class="quiz-correction-top"><strong>Soal ${questionNumber}</strong><span>Salah</span></div>
+                <p class="quiz-correction-question">${escapeHtml(item.question_text)}</p>
+                <p><strong>Jawaban kamu:</strong> ${escapeHtml(item.selected_option)} — ${escapeHtml(item.selected_answer)}</p>
+                <p class="quiz-correct-answer"><strong>Jawaban benar:</strong> ${escapeHtml(item.correct_option)} — ${escapeHtml(item.correct_answer)}</p>
+                ${item.explanation ? `<p class="quiz-explanation">${escapeHtml(item.explanation)}</p>` : ""}
+              </article>`;
+          }).join("")
+        : '<div class="quiz-correction-item correct"><strong>Semua jawaban benar.</strong><p>Pemahaman kamu sudah tepat untuk kuis ini.</p></div>';
     } catch (error) {
       document.getElementById("quizFormStatus").textContent = error.message || "Jawaban kuis gagal disimpan.";
       submit.disabled = false;
     }
   });
 
-  document.getElementById("cancelQuizBtn").addEventListener("click", () => dialog.close());
+  document.getElementById("cancelQuizBtn").addEventListener("click", () => {
+    dialog.close();
+    document.body.classList.remove("quiz-taking");
+  });
   document.getElementById("closeQuizResultBtn").addEventListener("click", async () => {
     dialog.close();
+    document.body.classList.remove("quiz-taking");
     try {
       await loadData();
     } catch (error) {
       status.textContent = error.message || "Riwayat nilai gagal diperbarui.";
     }
   });
+  dialog.addEventListener("close", () => document.body.classList.remove("quiz-taking"));
 
   try {
     await loadData();

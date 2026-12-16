@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_NAME = "studymate-material-pdfs-v1";
+  const CACHE_NAME = "studymate-material-pdfs-v2";
   let currentUserId = null;
 
   async function initializeUser() {
@@ -87,6 +87,58 @@
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
   }
 
+  async function fetchPdfBlob(url) {
+    let response;
+    try {
+      response = await fetch(url, { credentials: "same-origin" });
+    } catch (error) {
+      if (!navigator.onLine) {
+        throw new Error("Tidak ada koneksi internet dan materi belum tersimpan offline.");
+      }
+      throw error;
+    }
+
+    if (!response.ok) {
+      let message = "Materi gagal diunduh.";
+      try {
+        const errorData = await response.clone().json();
+        if (errorData.message) message = errorData.message;
+      } catch {
+        if (!navigator.onLine) message = "Tidak ada koneksi internet dan materi belum tersimpan offline.";
+      }
+      throw new Error(message);
+    }
+
+    const contentType = response.headers.get("Content-Type") || "";
+    const bytes = await response.arrayBuffer();
+    const signature = new TextDecoder().decode(bytes.slice(0, 5));
+    if (!contentType.toLowerCase().includes("application/pdf") || signature !== "%PDF-") {
+      throw new Error("Server tidak mengirim file PDF yang valid.");
+    }
+    return new Blob([bytes], { type: "application/pdf" });
+  }
+
+  async function rememberPdfOffline(material, url) {
+    const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
+    materials.push({
+      id: material.id,
+      title: material.title,
+      url,
+      kind: "pdf",
+      downloadedAt: new Date().toISOString()
+    });
+    await storeMaterials(materials);
+  }
+
+  async function cachePdfOffline(material, url, blob) {
+    const cache = await getCache();
+    await cache.put(url, new Response(blob.slice(0), {
+      status: 200,
+      headers: { "Content-Type": "application/pdf" }
+    }));
+    await rememberPdfOffline(material, url);
+  }
+
   async function getCache() {
     if (!("caches" in window)) {
       throw new Error("Browser ini tidak mendukung penyimpanan offline.");
@@ -105,57 +157,33 @@
     const cachedResponse = await cache.match(url);
 
     if (cachedResponse) {
+      saveBlob(await cachedResponse.blob(), makeFilename(material.title));
       return { alreadySaved: true };
     }
 
-    let response;
+    const blob = await fetchPdfBlob(url);
     try {
-      response = await fetch(url, { credentials: "same-origin" });
-    } catch (error) {
-      if (!navigator.onLine) {
-        throw new Error("Tidak ada koneksi internet dan materi belum tersimpan offline.");
-      }
-      throw error;
-    }
-    if (!response.ok) {
-      let message = "Materi gagal diunduh.";
-      try {
-        const errorData = await response.clone().json();
-        if (errorData.message) message = errorData.message;
-      } catch {
-        if (!navigator.onLine) message = "Tidak ada koneksi internet dan materi belum tersimpan offline.";
-      }
-      throw new Error(message);
-    }
-
-    const contentType = response.headers.get("Content-Type") || "";
-    const bytes = await response.arrayBuffer();
-    const signature = new TextDecoder().decode(bytes.slice(0, 5));
-    if (!contentType.toLowerCase().includes("application/pdf") || signature !== "%PDF-") {
-      throw new Error("Server tidak mengirim file PDF yang valid.");
-    }
-
-    const blob = new Blob([bytes], { type: "application/pdf" });
-    try {
-      await cache.put(url, new Response(blob.slice(0), {
-        status: 200,
-        headers: { "Content-Type": "application/pdf" }
-      }));
-
-      const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
-      materials.push({
-        id: material.id,
-        title: material.title,
-        url,
-        downloadedAt: new Date().toISOString()
-      });
-      await storeMaterials(materials);
+      await cachePdfOffline(material, url, blob);
     } catch (error) {
       saveBlob(blob, makeFilename(material.title));
       throw new Error("File berhasil diunduh, tetapi gagal disimpan untuk akses offline. Periksa ruang penyimpanan browser.");
     }
 
     saveBlob(blob, makeFilename(material.title));
+    return { alreadySaved: false };
+  }
+
+  async function saveMaterialOffline(material) {
+    const url = await getApiUrl(material.id);
+    const cache = await getCache();
+    const cachedResponse = await cache.match(url);
+    if (cachedResponse) {
+      await rememberPdfOffline(material, url);
+      return { alreadySaved: true };
+    }
+
+    const blob = await fetchPdfBlob(url);
+    await cachePdfOffline(material, url, blob);
     return { alreadySaved: false };
   }
 
@@ -219,22 +247,13 @@
   }
 
   async function savePdfOffline(material, blob) {
-    await initializeUser();
     const url = await getApiUrl(material.id);
+    await cachePdfOffline(material, url, blob);
+  }
+
+  async function isPdfOffline(id) {
     const cache = await getCache();
-    await cache.put(url, new Response(blob.slice(0), {
-      status: 200,
-      headers: { "Content-Type": "application/pdf" }
-    }));
-    const materials = (await getStoredMaterials()).filter((item) => String(item.id) !== String(material.id));
-    materials.push({
-      id: material.id,
-      title: material.title,
-      url,
-      kind: "pdf",
-      downloadedAt: new Date().toISOString()
-    });
-    await storeMaterials(materials);
+    return Boolean(await cache.match(await getApiUrl(id)));
   }
 
   async function isOfflineMaterial(id) {
@@ -253,14 +272,17 @@
 
   window.StudyMateDownloads = {
     initializeUser,
+    getMaterialUrl: getApiUrl,
     getCachedResponse: async (url) => (await getCache()).match(url),
     downloadMaterial,
+    saveMaterialOffline,
     hasMaterial,
     listDownloadedMaterials,
     removeMaterial,
     saveOfflineMaterial,
     savePdfOffline,
     isOfflineMaterial,
+    isPdfOffline,
     viewerUrl,
     registerServiceWorker
   };

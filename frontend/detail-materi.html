@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1d63ff" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Detail Materi - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css?v=38" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=45" />
 </head>
 <body class="app-page detail-page">
   <div class="app-shell">
@@ -54,6 +54,10 @@
       </header>
 
       <main class="page-content">
+        <a href="materi.html" class="detail-back-link" aria-label="Kembali ke daftar materi belajar">
+          <span aria-hidden="true">←</span>
+          <span>Kembali ke Daftar Materi</span>
+        </a>
         <div class="page-greeting">
           <h1>Detail Materi</h1>
           <p>Materi Belajar / Detail Materi</p>
@@ -62,20 +66,15 @@
         <p class="detail-module-subtitle" id="detailPageSubtitle">Pelajari Prinsip Dasar Materi Ini</p>
 
         <div class="detail-layout">
-          <!-- Poster Modul -->
           <div class="module-poster">
-            <div class="module-detail-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg>
-            </div>
+            <img id="detailCoverImage" class="module-detail-cover" src="assets/img/module-covers/cover-modul-01.svg" alt="" />
             <div class="module-poster-meta">
               <strong id="detailMeta">Materi Pembelajaran</strong>
               <div id="detailMetaSummary">Rincian Modul Pembelajaran</div>
             </div>
           </div>
 
-          <!-- Deskripsi & Tombol Aksi -->
           <div class="card-panel">
-            <p id="detailDownloadStatus" role="status" aria-live="polite"></p>
             <h3>Tentang materi</h3>
             <p id="detailAbout" hidden></p>
             <h3 class="detail-learn-title">Yang akan Kamu Pelajari</h3>
@@ -87,8 +86,19 @@
         </div>
         <div class="detail-action-row">
           <button type="button" class="btn-primary" id="downloadDetailBtn">Unduh PDF</button>
-          <button type="button" class="btn-outline-primary" id="saveOfflineBtn">Simpan untuk Offline</button>
+          <button type="button" class="btn-outline-primary" id="saveOfflineBtn">Simpan PDF untuk Offline</button>
         </div>
+        <p id="detailDownloadStatus" class="detail-status" role="status" aria-live="polite"></p>
+        <section class="module-presentation" aria-labelledby="presentationHeading">
+          <div class="module-presentation-heading">
+            <div>
+              <span>PREVIEW SLIDE</span>
+              <h2 id="presentationHeading">Isi Presentasi</h2>
+              <p>Baca Seluruh Slide Disini atau Simpan PDF untuk Belajar Offline.</p>
+            </div>
+          </div>
+          <iframe id="modulePdfViewer" title="Isi slide presentasi dalam format PDF" loading="lazy"></iframe>
+        </section>
         <section class="detail-submaterials" id="detailSubmaterials" hidden>
           <div id="submaterialProgress"></div>
           <div id="submaterialList" class="submaterial-list"></div>
@@ -99,7 +109,7 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/js/material-downloads.js?v=38"></script>
-  <script src="assets/js/detail-materi.js?v=38"></script>
+  <script src="assets/js/material-downloads.js?v=40"></script>
+  <script src="assets/js/detail-materi.js?v=42"></script>
 </body>
 </html>

@@ -15,38 +15,43 @@ document.addEventListener("DOMContentLoaded", async () => {
               : "";
           return `${appBasePath}/backend/api`;
         })();
-  let materials = [];
+  const fallbackMaterials = [
+    { id: 1, code: "MODUL-01", title: "Sistem Informasi", category: "Dasar Sistem", summary: "Memahami konsep data, informasi, dan komponen sistem informasi.", submaterial_count: 1 },
+    { id: 2, code: "MODUL-02", title: "SI untuk Bisnis", category: "Penerapan", summary: "Mengetahui peran teknologi informasi dalam mendukung proses bisnis.", submaterial_count: 1 },
+    { id: 3, code: "MODUL-03", title: "PBL dan SDLC", category: "Pengembangan", summary: "Mempelajari siklus pengembangan sistem dan pendekatan PBL.", submaterial_count: 1 },
+    { id: 4, code: "MODUL-04", title: "User Requirements", category: "Analisis", summary: "Mengidentifikasi kebutuhan pengguna dan membuat spesifikasi sistem.", submaterial_count: 1 },
+    { id: 5, code: "MODUL-05", title: "Dataflow Diagram (DFD)", category: "Pemodelan", summary: "Memodelkan aliran data dalam proses dan antarmuka sistem.", submaterial_count: 1 },
+    { id: 6, code: "MODUL-06", title: "Entity Relationship Diagram (ERD)", category: "Pemodelan", summary: "Merancang struktur data dan hubungan antar entitas.", submaterial_count: 1 },
+    { id: 7, code: "MODUL-07", title: "Testing", category: "Pengujian", summary: "Memahami jenis pengujian dan strategi menjamin kualitas sistem.", submaterial_count: 1 }
+  ];
+  let materials = [...fallbackMaterials];
   let activeCategory = "Semua";
   let keyword = "";
-  let downloadedIds = new Set();
-
-
   const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char]));
 
-  const moduleIcons = {
-    "MODUL-01": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg>',
-    "MODUL-02": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="24" rx="4"/><path d="M8 20h32M16 20v16M24 20v16M32 20v16"/></svg>',
-    "MODUL-03": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 0 34M24 7a17 17 0 0 0 0 34M7 24h34"/></svg>',
-    "MODUL-04": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V12h28v26H10zM16 38V18h16v20M21 18v-6h6v6"/></svg>',
-    "MODUL-05": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="10"/><path d="M27 27l10 10M20 15v10M15 20h10"/></svg>',
-    "MODUL-06": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="12" rx="3"/><rect x="8" y="27" width="32" height="12" rx="3"/><path d="M24 21v6M14 15h20M14 33h20"/></svg>',
-    "MODUL-07": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><path d="M21 14h6M33 21v6M21 34h6"/></svg>',
-    "MODUL-08": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="24" rx="3"/><path d="M17 39h14M24 34v5M15 17h18M15 23h11"/></svg>'
+  const moduleCovers = {
+    "MODUL-01": "assets/img/module-covers/cover-modul-01.svg",
+    "MODUL-02": "assets/img/module-covers/cover-modul-02.svg",
+    "MODUL-03": "assets/img/module-covers/cover-modul-03.svg",
+    "MODUL-04": "assets/img/module-covers/cover-modul-04.svg",
+    "MODUL-05": "assets/img/module-covers/cover-modul-05.svg",
+    "MODUL-06": "assets/img/module-covers/cover-modul-06.svg",
+    "MODUL-07": "assets/img/module-covers/cover-modul-07.svg"
   };
 
   async function loadMaterials() {
     const response = await fetch(`${apiBase}/materials.php`, { credentials: "include" });
     const payload = await response.json();
     if (response.status === 401) {
-      window.location.replace("index.html");
+      materials = [...fallbackMaterials];
       return;
     }
     if (!response.ok || !payload.success) {
       throw new Error(payload.message || "Materi belajar gagal dimuat.");
     }
-    materials = payload.data;
+    materials = Array.isArray(payload.data) ? payload.data : [...fallbackMaterials];
   }
 
   function renderFilters() {
@@ -76,79 +81,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     if (!filtered.length) {
-      grid.innerHTML = '<div class="card-panel"><p>Belum ada materi pembelajaran Sistem Informasi yang tersedia.</p></div>';
+      grid.innerHTML = '<div class="materi-empty"><span aria-hidden="true">⌕</span><strong>Modul tidak ditemukan</strong><p>Coba kata kunci atau kategori yang berbeda.</p></div>';
       return;
     }
 
     grid.innerHTML = filtered.map((item) => {
       const title = escapeHtml(item.title);
       const category = escapeHtml(item.category);
-      const subCount = Number(item.submaterial_count || 0);
-      const visualCategory = {
-        "MODUL-01": "Konsep",
-        "MODUL-02": "Bisnis",
-        "MODUL-03": "Perencanaan",
-        "MODUL-04": "Perencanaan",
-        "MODUL-05": "Analisis",
-        "MODUL-06": "Basis Data",
-        "MODUL-07": "Basis Data",
-        "MODUL-08": "Desain"
-      }[item.code] || category || "Sistem Informasi";
+      const code = String(item.code || "");
+      const moduleNumber = escapeHtml(code.replace("MODUL-", "") || "00");
+      const iconClass = escapeHtml(code.replace(/[^A-Z0-9-]/g, ""));
+      const cover = moduleCovers[item.code] || moduleCovers["MODUL-01"];
+      const summary = escapeHtml(item.summary || "Buka materi untuk melihat ringkasan dan topik pembelajaran.");
+      const topicCount = Number(item.submaterial_count || (Array.isArray(item.topics) ? item.topics.length : 0));
       return `
-        <a href="detail-materi.html?id=${encodeURIComponent(item.id)}" class="materi-card">
-          <span class="materi-card-icon module-icon-${escapeHtml(item.code || "01")}">${moduleIcons[item.code] || moduleIcons["MODUL-01"]}</span>
-          <div class="materi-card-copy">
-            <h3>${title}</h3>
-            <p class="materi-meta">${escapeHtml(visualCategory)} • ${subCount} submateri • PDF</p>
+        <a href="detail-materi.html?id=${encodeURIComponent(item.id)}" class="materi-card module-card ${iconClass}">
+          <div class="module-card-cover">
+            <img class="module-cover-image" src="${cover}" alt="" loading="lazy" decoding="async" />
+            <div class="module-card-topline"><span>MODUL ${moduleNumber}</span><span class="module-file-pill">PDF</span></div>
           </div>
+          <div class="materi-card-copy">
+            <span class="module-card-category">${category}</span>
+            <h3>${title}</h3>
+            <p class="materi-card-description">${summary}</p>
+          </div>
+          <span class="module-card-footer"><span>${topicCount} topik belajar</span><span class="module-card-link">Buka modul <b aria-hidden="true">↗</b></span></span>
         </a>`;
     }).join("");
-
-    grid.querySelectorAll(".download-material-btn").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const material = materials.find((item) => String(item.id) === button.dataset.materialId);
-        button.disabled = true;
-        try {
-          const result = await StudyMateDownloads.downloadMaterial(material);
-          if (!result.alreadySaved) downloadedIds.add(String(material.id));
-          status.textContent = result.alreadySaved
-            ? `${material.title} sudah tersedia offline.`
-            : `${material.title} berhasil diunduh dan disimpan untuk offline.`;
-          renderMaterials();
-        } catch (error) {
-          status.textContent = error.message || "Download gagal.";
-          button.disabled = false;
-        }
-      });
-    });
-
-    grid.querySelectorAll(".material-progress-btn").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const material = materials.find((item) => String(item.id) === button.dataset.materialId);
-        const isStudied = button.dataset.studied !== "true";
-        button.disabled = true;
-        try {
-          const response = await fetch(`${apiBase}/materials.php`, {
-            method: "PATCH",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id: material.id, is_studied: isStudied })
-          });
-          if (response.status === 401) {
-            window.location.replace("index.html");
-            return;
-          }
-          const payload = await response.json();
-          if (!response.ok || !payload.success) throw new Error(payload.message || "Status materi gagal diperbarui.");
-          material.is_studied = isStudied;
-          status.textContent = payload.message;
-          renderMaterials();
-        } catch (error) {
-          status.textContent = error.message || "Status materi gagal diperbarui.";
-          button.disabled = false;
-        }
-      });
-    });
+    const countLabel = document.getElementById("materiModuleCount");
+    if (countLabel) countLabel.textContent = String(materials.length).padStart(2, "0");
   }
 
   if (search) {
@@ -160,12 +121,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     await StudyMateDownloads.registerServiceWorker();
-    downloadedIds = new Set((await StudyMateDownloads.listDownloadedMaterials()).map((item) => String(item.id)));
     await loadMaterials();
     renderFilters();
     renderMaterials();
   } catch (error) {
-    status.textContent = error.message || "Materi belajar gagal dimuat.";
-    grid.innerHTML = "";
+    status.textContent = "";
+    materials = [...fallbackMaterials];
+    renderFilters();
+    renderMaterials();
   }
 });

@@ -155,7 +155,8 @@ try {
         }
 
         $questionStmt = $pdo->prepare(
-            'SELECT id, correct_option FROM quiz_questions WHERE quiz_id = :quiz_id ORDER BY sort_order ASC, id ASC'
+            'SELECT id, question_text, option_a, option_b, option_c, option_d, correct_option, explanation
+             FROM quiz_questions WHERE quiz_id = :quiz_id ORDER BY sort_order ASC, id ASC'
         );
         $questionStmt->execute(['quiz_id' => $quizId]);
         $questions = $questionStmt->fetchAll();
@@ -168,15 +169,27 @@ try {
         }
 
         $correctCount = 0;
+        $corrections = [];
         foreach ($questions as $question) {
             $questionKey = (string)$question['id'];
             $answer = $answers[$questionKey] ?? null;
             if (!is_string($answer) || !in_array($answer, ['A', 'B', 'C', 'D'], true)) {
                 sendJson(400, ['success' => false, 'message' => 'Terdapat jawaban yang tidak valid.']);
             }
-            if ($answer === $question['correct_option']) {
+            $isCorrect = $answer === $question['correct_option'];
+            if ($isCorrect) {
                 $correctCount++;
             }
+            $corrections[] = [
+                'question_id' => (int)$question['id'],
+                'question_text' => $question['question_text'],
+                'selected_option' => $answer,
+                'selected_answer' => $question['option_' . strtolower($answer)],
+                'correct_option' => $question['correct_option'],
+                'correct_answer' => $question['option_' . strtolower((string)$question['correct_option'])],
+                'explanation' => $question['explanation'] ?: '',
+                'is_correct' => $isCorrect,
+            ];
         }
 
         $score = (int)round(($correctCount / count($questions)) * 100);
@@ -194,6 +207,7 @@ try {
                 'score' => $score,
                 'correct_answers' => $correctCount,
                 'total_questions' => count($questions),
+                'corrections' => $corrections,
             ],
         ]);
     }

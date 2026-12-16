@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kuis &amp; Nilai - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css?v=29" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=46" />
 </head>
 <body class="app-page quiz-page">
   <div class="app-shell">
@@ -26,13 +26,13 @@
       </div>
       <div class="sidebar-quote">
         <img src="assets/img/mascot-graduation.png" alt="Maskot StudyMate" class="sidebar-mascot-img" />
-        Belajar lebih mudah, selangkah demi selangkah.
+        Belajar Lebih Mudah, Selangkah Demi Selangkah.
       </div>
     </aside>
 
     <div class="main-wrapper">
       <header class="topbar">
-        <span class="topbar-breadcrumb">Ruang kerja / Kuis &amp; Nilai</span>
+        <span class="topbar-breadcrumb">Ruang Kerja / Kuis &amp; Nilai</span>
         <div class="profile-menu-wrapper">
           <button type="button" class="profile-trigger" id="profileMenuBtn">
             <div class="avatar-badge" id="topbarInitials">SM</div>
@@ -45,21 +45,21 @@
         </div>
       </header>
       <main class="page-content">
-        <div class="page-greeting"><h1>07 — Kuis &amp; Nilai</h1><p>Uji pemahaman dan lihat hasil belajar kamu</p></div>
+        <div class="page-greeting"><h1>Kuis &amp; Nilai</h1><p>Uji Pemahaman dan Lihat Hasil Belajar Kamu</p></div>
         <p id="quizStatus" role="status" aria-live="polite" data-session-status style="color:var(--text-muted);font-size:0.88rem;"></p>
         <div class="stats-3-grid">
-          <div class="stat-box"><small>Kuis tersedia</small><strong id="availableQuizCount">—</strong></div>
-          <div class="stat-box"><small>Nilai rata-rata</small><strong id="quizAverageScore">—</strong></div>
-          <div class="stat-box"><small>Kuis selesai</small><strong id="completedQuizCount">—</strong></div>
+          <div class="stat-box"><small>Kuis Tersedia</small><strong id="availableQuizCount">—</strong></div>
+          <div class="stat-box"><small>Nilai Rata-Rata</small><strong id="quizAverageScore">—</strong></div>
+          <div class="stat-box"><small>Kuis Selesai</small><strong id="completedQuizCount">—</strong></div>
         </div>
-        <h3 class="quiz-section-title">Daftar kuis</h3>
+        <h3 class="quiz-section-title">Daftar Kuis</h3>
         <div id="quizModuleFilter" class="filter-pills quiz-module-filter"></div>
         <section class="quiz-list-panel">
-          <div id="quizList" class="quiz-list"><p class="empty-state">Memuat kuis...</p></div>
+          <div id="quizList" class="quiz-list"><p class="empty-state">Memuat Kuis...</p></div>
         </section>
         <section class="quiz-history-panel card-panel">
-          <div class="card-panel-header"><h3>Riwayat nilai</h3></div>
-          <div id="quizHistory" class="activity-list"><p class="empty-state">Memuat riwayat...</p></div>
+          <div class="card-panel-header"><h3>Riwayat Nilai</h3></div>
+          <div id="quizHistory" class="activity-list"><p class="empty-state">Memuat Riwayat...</p></div>
         </section>
       </main>
     </div>
@@ -67,23 +67,39 @@
 
   <dialog id="quizDialog" class="study-dialog quiz-dialog" aria-labelledby="quizDialogTitle">
     <form id="quizForm">
-      <h2 id="quizDialogTitle">Kuis</h2>
-      <div id="quizQuestions"></div>
-      <p id="quizFormStatus" role="status" aria-live="polite"></p>
-      <div class="study-dialog-actions">
-        <button type="button" class="btn-outline-primary" id="cancelQuizBtn">Batal</button>
-        <button type="submit" class="btn-primary" id="submitQuizBtn">Kirim Jawaban</button>
-      </div>
+      <header class="quiz-full-header">
+        <button type="button" class="quiz-close-btn" id="cancelQuizBtn" aria-label="Keluar dari kuis">×</button>
+        <div class="quiz-full-heading">
+          <span id="quizDialogMeta">KUIS SISTEM INFORMASI</span>
+          <h2 id="quizDialogTitle">Kuis</h2>
+        </div>
+        <strong id="quizProgressText" class="quiz-progress-text">1 / 1</strong>
+      </header>
+      <div class="quiz-progress-track"><div id="quizProgressBar" class="quiz-progress-bar"></div></div>
+      <main class="quiz-full-content">
+        <div id="quizQuestions"></div>
+        <p id="quizFormStatus" role="status" aria-live="polite"></p>
+        <div class="quiz-navigation">
+          <button type="button" class="quiz-nav-btn quiz-nav-prev" id="previousQuizBtn">← Sebelumnya</button>
+          <button type="button" class="quiz-nav-btn quiz-nav-next" id="nextQuizBtn">Selanjutnya →</button>
+          <button type="submit" class="btn-primary" id="submitQuizBtn" hidden>Kirim Jawaban</button>
+        </div>
+      </main>
     </form>
-    <div id="quizResult" hidden>
-      <h2>Hasil Kuis</h2>
-      <p id="quizResultMessage"></p>
-      <button type="button" class="btn-primary" id="closeQuizResultBtn">Tutup</button>
-    </div>
+    <section id="quizResult" class="quiz-result-full" hidden>
+      <div class="quiz-result-card">
+        <span class="quiz-result-label">HASIL KUIS</span>
+        <div id="quizScoreCircle" class="quiz-score-circle"><strong id="quizScoreValue">0</strong><small>/100</small></div>
+        <h2 id="quizResultMessage">Kuis Selesai</h2>
+        <p id="quizResultSummary"></p>
+        <div id="quizCorrectionList" class="quiz-correction-list"></div>
+        <button type="button" class="btn-primary" id="closeQuizResultBtn">Kembali ke Daftar Kuis</button>
+      </div>
+    </section>
   </dialog>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/js/quizzes.js"></script>
+  <script src="assets/js/quizzes.js?v=47"></script>
 </body>
 </html>

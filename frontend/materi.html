@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1d63ff" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Materi Belajar - StudyMate</title>
-  <link rel="stylesheet" href="assets/css/workspace.css?v=36" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=44" />
 </head>
 <body class="app-page materi-page">
   <div class="app-shell">
@@ -40,7 +40,7 @@
 
     <div class="main-wrapper">
       <header class="topbar">
-        <span class="topbar-breadcrumb">Ruang kerja / Materi Belajar</span>
+        <span class="topbar-breadcrumb">Ruang Kerja / Materi Belajar</span>
         <div class="profile-menu-wrapper">
           <button type="button" class="profile-trigger" id="profileMenuBtn">
             <div class="avatar-badge" id="topbarInitials">SM</div>
@@ -63,29 +63,80 @@
       </header>
 
       <main class="page-content">
-        <div class="breadcrumb-bar">Ruang kerja / Materi Belajar</div>
-        <div class="page-header-row">
-          <div class="page-greeting" style="margin:0;">
-            <h1>Materi Belajar</h1>
-            <p style="margin:0;">Temukan Materi Yang Kamu Butuhkan</p>
+        <div class="breadcrumb-bar">Ruang Kerja / Materi Belajar</div>
+        <section class="materi-hero">
+          <div class="materi-hero-copy">
+            <span class="materi-eyebrow"><span aria-hidden="true">✦</span> RUANG BELAJAR SISTEM INFORMASI</span>
+            <h1>Belajar, Satu Konsep<br /><span>Lebih Dekat.</span></h1>
+            <p>Jelajahi Tujuh Modul Pilihan. Buka Materi Untuk Membaca Slide Dan Menyimpan PDF Agar Bisa Dipelajari Offline.</p>
+            <div class="materi-hero-stats">
+              <span><strong id="materiModuleCount">07</strong> Modul</span>
+              <span class="materi-stat-divider" aria-hidden="true"></span>
+              <span>Slide Belajar <strong>PDF</strong></span>
+            </div>
           </div>
+          <div class="materi-hero-art" aria-hidden="true">
+            <div class="hero-orbit hero-orbit-one"></div>
+            <div class="hero-orbit hero-orbit-two"></div>
+            <img class="hero-mascot" src="assets/img/mascot-study-materials.png" alt="" />
+            <span class="hero-float hero-float-one">01 — 07</span>
+            <span class="hero-float hero-float-two">YOUR NEXT IDEA</span>
+          </div>
+        </section>
+
+        <div class="materi-toolbar">
+          <div>
+            <h2>Pilih Modulmu</h2>
+            <p>Materi Ringkas Untuk Perjalanan Belajarmu.</p>
+          </div>
+          <label class="materi-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="materiSearch" type="search" placeholder="Cari modul..." aria-label="Cari modul" />
+          </label>
         </div>
 
-        <p id="materiStatus" role="status" aria-live="polite" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;"></p>
+        <p id="materiStatus" class="materi-status" role="status" aria-live="polite"></p>
 
         <div class="filter-pills" id="categoryFilters">
           <button type="button" class="filter-pill active" data-filter="Semua">Semua</button>
         </div>
 
         <div class="materi-grid" id="materiGrid">
-          <a href="detail-materi.html?id=1" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20"/><circle cx="24" cy="24" r="5"/></svg></span><div class="materi-card-copy"><h3>Konsep Dasar Sistem Informasi</h3><p class="materi-meta">Konsep • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=2" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="4"/><path d="M8 20h32M16 20v16M24 20v16M32 20v16"/></svg></span><div class="materi-card-copy"><h3>Sistem Informasi untuk Bisnis</h3><p class="materi-meta">Bisnis • 4 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=3" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 0 34M24 7a17 17 0 0 0 0 34M7 24h34"/></svg></span><div class="materi-card-copy"><h3>Software Development Life Cycle (SDLC)</h3><p class="materi-meta">Perencanaan • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=4" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><path d="M10 38V12h28v26H10zM16 38V18h16v20M21 18v-6h6v6"/></svg></span><div class="materi-card-copy"><h3>Perencanaan dan Proposal Proyek</h3><p class="materi-meta">Perencanaan • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=5" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="10"/><path d="M27 27l10 10M20 15v10M15 20h10"/></svg></span><div class="materi-card-copy"><h3>Analisis Kebutuhan Sistem</h3><p class="materi-meta">Analisis • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=6" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="12" rx="3"/><rect x="8" y="27" width="32" height="12" rx="3"/><path d="M24 21v6M14 15h20M14 33h20"/></svg></span><div class="materi-card-copy"><h3>Data Flow Diagram (DFD)</h3><p class="materi-meta">Basis Data • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=7" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><path d="M21 14h6M33 21v6M21 34h6"/></svg></span><div class="materi-card-copy"><h3>Entity Relationship Diagram (ERD)</h3><p class="materi-meta">Basis Data • 5 submateri • PDF</p></div></a>
-          <a href="detail-materi.html?id=8" class="materi-card"><span class="materi-card-icon"><svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="24" rx="3"/><path d="M17 39h14M24 34v5M15 17h18M15 23h11"/></svg></span><div class="materi-card-copy"><h3>Implementasi dan Pengujian Sistem</h3><p class="materi-meta">Desain • 5 submateri • PDF</p></div></a>
+          <a href="detail-materi.html?id=1" class="materi-card module-card MODUL-01">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-01.svg" alt="" /><div class="module-card-topline"><span>MODUL 01</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Dasar Sistem</span><h3>Sistem Informasi</h3><p class="materi-card-description">Memahami konsep data, informasi, dan komponen sistem informasi.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=2" class="materi-card module-card MODUL-02">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-02.svg" alt="" /><div class="module-card-topline"><span>MODUL 02</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Penerapan</span><h3>SI untuk Bisnis</h3><p class="materi-card-description">Mengetahui Peran teknologi informasi dalam mendukung proses bisnis.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka Modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=3" class="materi-card module-card MODUL-03">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-03.svg" alt="" /><div class="module-card-topline"><span>MODUL 03</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Pengembangan</span><h3>PBL dan SDLC</h3><p class="materi-card-description">Mempelajari Siklus pengembangan sistem dan pendekatan PBL.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka Modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=4" class="materi-card module-card MODUL-04">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-04.svg" alt="" /><div class="module-card-topline"><span>MODUL 04</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Analisis</span><h3>User Requirements</h3><p class="materi-card-description">Mengidentifikasi kebutuhan pengguna dan membuat spesifikasi sistem.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka Modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=5" class="materi-card module-card MODUL-05">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-05.svg" alt="" /><div class="module-card-topline"><span>MODUL 05</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Pemodelan</span><h3>Dataflow Diagram (DFD)</h3><p class="materi-card-description">Memodelkan aliran data dalam proses dan antarmuka sistem.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka Modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=6" class="materi-card module-card MODUL-06">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-06.svg" alt="" /><div class="module-card-topline"><span>MODUL 06</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Pemodelan</span><h3>Entity Relationship Diagram (ERD)</h3><p class="materi-card-description">Merancang struktur data dan hubungan antar entitas.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka Modul <b aria-hidden="true">↗</b></span></span>
+          </a>
+          <a href="detail-materi.html?id=7" class="materi-card module-card MODUL-07">
+            <div class="module-card-cover"><img class="module-cover-image" src="assets/img/module-covers/cover-modul-07.svg" alt="" /><div class="module-card-topline"><span>MODUL 07</span><span class="module-file-pill">PDF</span></div></div>
+            <div class="materi-card-copy"><span class="module-card-category">Pengujian</span><h3>Testing</h3><p class="materi-card-description">Memahami jenis pengujian dan strategi menjamin kualitas sistem.</p></div>
+            <span class="module-card-footer"><span>1 Topik Belajar</span><span class="module-card-link">Buka modul <b aria-hidden="true">↗</b></span></span>
+          </a>
         </div>
       </main>
     </div>
@@ -93,7 +144,7 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/js/material-downloads.js"></script>
-  <script src="assets/js/materi.js?v=27"></script>
+  <script src="assets/js/material-downloads.js?v=40"></script>
+  <script src="assets/js/materi.js?v=33"></script>
 </body>
 </html>

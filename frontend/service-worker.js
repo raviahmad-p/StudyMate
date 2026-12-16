@@ -1,4 +1,4 @@
-const SHELL_CACHE = "studymate-app-shell-v5";
+const SHELL_CACHE = "studymate-app-shell-v8";
 const APP_SHELL = [
   "./dashboard.html",
   "./materi.html",
@@ -53,7 +53,7 @@ self.addEventListener("fetch", (event) => {
 
   if (url.pathname.endsWith("/download-material.php")) {
     event.respondWith(
-      caches.open("studymate-material-pdfs-v1")
+      caches.open("studymate-material-pdfs-v2")
         .then((cache) => cache.match(request))
         .then((cached) => cached || fetch(request))
     );

@@ -7,7 +7,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/workspace.css?v=9" />
+  <link rel="stylesheet" href="assets/css/workspace.css?v=48" />
+  <script>
+    window.toggleDashboardProfileMenu = function (event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById("profileDropdown");
+      const button = document.getElementById("profileMenuBtn");
+      if (!dropdown || !button) return;
+      const isOpen = dropdown.classList.toggle("open");
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    };
+    window.logoutStudyMate = async function () {
+      const frontendIndex = window.location.pathname.indexOf("/frontend/");
+      const appBase = frontendIndex >= 0
+        ? window.location.pathname.slice(0, frontendIndex)
+        : "";
+      try {
+        await fetch(`${appBase}/backend/api/logout.php`, {
+          method: "POST",
+          credentials: "include"
+        });
+      } finally {
+        localStorage.removeItem("studymate_offline_user_id");
+        window.location.replace("index.html");
+      }
+    };
+    document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("click", function (event) {
+        const dropdown = document.getElementById("profileDropdown");
+        const button = document.getElementById("profileMenuBtn");
+        if (!dropdown || !button) return;
+        if (!dropdown.contains(event.target) && !button.contains(event.target)) {
+          dropdown.classList.remove("open");
+          button.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        const dropdown = document.getElementById("profileDropdown");
+        const button = document.getElementById("profileMenuBtn");
+        if (!dropdown || !button) return;
+        dropdown.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+        button.focus();
+      });
+    });
+  </script>
 </head>
 <body class="dashboard-page">
   <div class="app-shell">
@@ -51,7 +96,7 @@
         />
 
         <div class="profile-menu-wrapper">
-          <button type="button" class="profile-trigger" id="profileMenuBtn">
+          <button type="button" class="profile-trigger" id="profileMenuBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="profileDropdown" onclick="toggleDashboardProfileMenu(event)">
             <div class="avatar-badge" id="topbarInitials">SM</div>
             <div class="profile-meta">
               <strong id="topbarUserName">Mahasiswa</strong>
@@ -59,12 +104,12 @@
             </div>
           </button>
 
-          <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-dropdown" id="profileDropdown" role="menu" aria-label="Menu profil">
             <a href="profile.html" class="dropdown-item">
               <span class="dropdown-icon profile-icon" aria-hidden="true"></span>
               <span>Profil Saya</span>
             </a>
-            <button type="button" class="dropdown-item danger" id="logoutBtn">
+            <button type="button" class="dropdown-item danger" id="logoutBtn" onclick="logoutStudyMate()">
               <span class="dropdown-icon logout-icon" aria-hidden="true"></span>
               <span>Log Out</span>
             </button>
@@ -124,7 +169,7 @@
   </div>
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="assets/js/common.js?v=48"></script>
   <script src="assets/js/dashboard.js"></script>
 </body>
 </html>

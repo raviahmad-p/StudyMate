@@ -1,0 +1,1030 @@
+Modul 1 — 01 SISTEM INFORMASI
+1. Apa yang dimaksud dengan data?
+
+A. Hasil pengolahan informasi
+B. Fakta yang bermakna
+C. Kumpulan keputusan
+D. Hasil analisis sistem
+
+2. Informasi merupakan ...
+
+A. Kumpulan data yang diorganisasikan dan diproses sehingga memiliki nilai tambah
+B. Data mentah yang belum diolah
+C. Kumpulan perangkat keras komputer
+D. Fakta yang berdiri sendiri tanpa pengolahan
+
+3. Apa yang dimaksud dengan pengetahuan (knowledge)?
+
+A. Data yang belum diproses
+B. Kumpulan perangkat lunak
+C. Kesadaran dan pemahaman tentang informasi serta kegunaannya
+D. Hasil penyimpanan data
+
+4. Manakah yang merupakan definisi sistem informasi?
+
+A. Seperangkat komputer yang hanya digunakan untuk mengetik
+B. Teknologi untuk menyimpan file saja
+C. Kumpulan jaringan komputer dalam organisasi
+D. Seperangkat komponen yang mengumpulkan, memproses, menyimpan, dan menyebarkan data serta informasi
+
+5. Manakah contoh perangkat keras yang digunakan dalam sistem informasi?
+
+A. Microsoft Word
+B. Laptop
+C. Sistem operasi
+D. Database Management System
+
+6. Apa fungsi DBMS dalam sistem informasi?
+
+A. Mengelola basis data
+B. Mengatur tampilan monitor
+C. Menghubungkan perangkat jaringan
+D. Menggantikan seluruh perangkat keras
+
+7. Manakah yang termasuk contoh perangkat penyimpanan berbasis cloud?
+
+A. Keyboard
+B. Mouse
+C. Server atau penyimpanan berbasis cloud
+D. Monitor
+
+8. Mengapa pekerja dalam organisasi perlu dilatih menggunakan sistem informasi?
+
+A. Agar jumlah perangkat keras bertambah
+B. Agar organisasi tidak membutuhkan prosedur
+C. Agar seluruh pekerjaan dilakukan secara manual
+D. Agar operasional organisasi berjalan lebih cepat dan efisien
+
+9. Siapakah yang bertugas mengelola sistem manajemen basis data?
+
+A. End user
+B. Database Administrator (DBA)
+C. Pelanggan
+D. Operator jaringan eksternal
+
+10. Apa yang dimaksud dengan end user?
+
+A. Pengguna akhir yang menggunakan sistem informasi
+B. Pengembang perangkat keras
+C. Pengelola seluruh jaringan internet
+D. Pembuat sistem operasi
+
+11. Manakah yang bukan termasuk kegunaan sistem informasi dalam materi?
+
+A. Mengotomatiskan proses manual
+B. Memecahkan masalah
+C. Menghilangkan seluruh pekerja organisasi
+D. Meningkatkan pengambilan keputusan
+
+12. Apa yang dimaksud dengan proses manual?
+
+A. Proses yang sepenuhnya dilakukan komputer
+B. Proses yang tidak membutuhkan manusia
+C. Proses yang hanya menggunakan internet
+D. Proses yang melibatkan campur tangan manusia
+
+13. Apa tujuan otomatisasi proses dalam organisasi?
+
+A. Menambah pekerjaan yang berulang
+B. Menyederhanakan proses dan mengurangi kesalahan manusia
+C. Menghilangkan seluruh data organisasi
+D. Membuat pekerjaan menjadi lebih lambat
+
+14. Bagaimana sistem informasi membantu pengambilan keputusan?
+
+A. Menyediakan data dan analisis yang dapat digunakan untuk mengambil keputusan
+B. Menghilangkan kebutuhan informasi
+C. Menggantikan seluruh keputusan organisasi secara otomatis
+D. Mengurangi ketersediaan data
+
+15. Apa yang dimaksud dengan streamlining processes?
+
+A. Menambah tahapan pekerjaan
+B. Menghapus seluruh proses bisnis
+C. Menyederhanakan atau menghilangkan tugas yang tidak diperlukan
+D. Mengubah semua pekerjaan menjadi proses manual
+
+16. Apa yang dimaksud dengan keunggulan kompetitif?
+
+A. Kemampuan organisasi untuk menghindari penggunaan teknologi
+B. Posisi menguntungkan organisasi dibandingkan pesaingnya
+C. Kemampuan organisasi mengurangi seluruh produknya
+D. Keadaan ketika semua perusahaan memiliki strategi yang sama
+
+17. Apa tujuan Personal Information System (Personal IS)?
+
+A. Menghubungkan seluruh perusahaan
+B. Mengelola hubungan dengan pemasok
+C. Mengatur komunikasi antarorganisasi
+D. Meningkatkan produktivitas pengguna individu
+
+18. Apa fungsi Group Information System (Group IS)?
+
+A. Mendukung komunikasi dan kolaborasi antaranggota kelompok
+B. Mengelola seluruh perusahaan secara global
+C. Menggantikan seluruh pengguna sistem
+D. Mengelola transaksi pelanggan saja
+
+19. Enterprise Information System (Enterprise IS) digunakan untuk ...
+
+A. Mengatur pekerjaan satu individu saja
+B. Menyimpan data pribadi pengguna
+C. Mendukung interaksi terstruktur dalam organisasi dan dengan pihak eksternal
+D. Menggantikan seluruh jaringan komputer
+
+20. Manakah yang termasuk pelengkap organisasi dalam penerapan sistem informasi?
+
+A. Penghapusan seluruh prosedur kerja
+B. Pekerja terlatih, kerja tim yang lebih baik, dan proses yang didesain ulang
+C. Pengurangan seluruh komunikasi
+D. Penggunaan perangkat tanpa pelatihan
+
+Kunci Jawaban Modul 1:
+1. B | 2. A | 3. C | 4. D | 5. B  
+6. A | 7. C | 8. D | 9. B | 10. A  
+11. C | 12. D | 13. B | 14. A | 15. C  
+16. B | 17. D | 18. A | 19. C | 20. B
+
+Modul 2 — 02 SI UNTUK BISNIS
+1. Apa yang dimaksud dengan sistem informasi bisnis?
+
+A. Kumpulan perangkat komputer untuk hiburan
+B. Kumpulan tenaga kerja, alat, prosedur, dan perangkat lunak untuk tugas bisnis
+C. Sistem yang hanya digunakan untuk menyimpan dokumen
+D. Teknologi yang hanya digunakan oleh pelanggan
+
+2. Apa perbedaan utama antara Teknologi Informasi (TI) dan Sistem Informasi (SI)?
+
+A. TI berfokus pada teknologi untuk pemrosesan dan distribusi data, sedangkan SI mendukung operasi, manajemen, dan pengambilan keputusan
+B. TI dan SI tidak memiliki perbedaan
+C. SI hanya membahas perangkat keras
+D. TI hanya digunakan untuk transaksi bisnis
+
+3. Salah satu kelebihan sistem informasi dalam bisnis adalah ...
+
+A. Meningkatkan biaya operasional
+B. Membatasi komunikasi antardepartemen
+C. Meningkatkan efisiensi operasional
+D. Menghilangkan kebutuhan pengambilan keputusan
+
+4. Bagaimana sistem informasi membantu manajemen dalam mengambil keputusan?
+
+A. Mengurangi informasi yang tersedia
+B. Menghilangkan laporan bisnis
+C. Mengandalkan perkiraan tanpa data
+D. Menyediakan laporan dan analisis data yang akurat
+
+5. Manakah yang termasuk kekurangan penerapan sistem informasi dalam bisnis?
+
+A. Meningkatkan komunikasi
+B. Biaya pengembangan dan pemeliharaan
+C. Meningkatkan pelayanan pelanggan
+D. Meningkatkan efisiensi operasional
+
+6. Mengapa ketergantungan pada teknologi dapat menjadi kekurangan sistem informasi?
+
+A. Organisasi perlu terus memperbarui teknologi agar tetap kompetitif
+B. Teknologi tidak membutuhkan pemeliharaan
+C. Teknologi selalu mengurangi biaya
+D. Organisasi tidak perlu menggunakan perangkat lunak
+
+7. Apa yang dimaksud dengan intranet?
+
+A. Jaringan internet yang dapat diakses seluruh masyarakat
+B. Jaringan khusus untuk pelanggan eksternal
+C. Jaringan internal perusahaan yang berbasis teknologi internet
+D. Aplikasi untuk melakukan transaksi online
+
+8. Apa yang dimaksud dengan ekstranet?
+
+A. Jaringan komputer pribadi tanpa internet
+B. Sistem operasi perusahaan
+C. Jaringan yang hanya digunakan satu komputer
+D. Intranet pribadi yang diperluas untuk pengguna resmi di luar organisasi
+
+9. Apa fungsi World Wide Web (WWW)?
+
+A. Mengelola perangkat keras komputer
+B. Menyimpan, mengambil, memformat, dan menampilkan informasi dalam halaman internet
+C. Mengatur seluruh transaksi perbankan
+D. Menggantikan fungsi database
+
+10. Contoh penerapan sistem informasi dalam bidang pendidikan adalah ...
+
+A. E-Learning
+B. E-Banking
+C. E-Commerce
+D. Booking Online
+
+11. Apa manfaat utama sistem E-Banking?
+
+A. Mengatur jadwal penerbangan
+B. Mengelola pembelajaran mahasiswa
+C. Mempermudah transaksi dan layanan perbankan
+D. Mengatur stok barang perusahaan
+
+12. Bagaimana sistem booking online bekerja?
+
+A. Pengguna harus selalu datang ke kantor untuk memesan
+B. Pengguna hanya dapat melakukan transaksi secara langsung
+C. Pengguna tidak mendapatkan bukti pemesanan
+D. Pengguna melakukan pemesanan secara online dan memperoleh e-tiket
+
+13. Apa yang dimaksud dengan E-Commerce?
+
+A. Sistem untuk mengelola jaringan internal
+B. Transaksi jual beli barang atau jasa secara online
+C. Sistem untuk mengelola data karyawan saja
+D. Sistem pembelajaran berbasis komputer
+
+14. Apa yang dimaksud dengan E-Commerce Business to Business (B2B)?
+
+A. Transaksi bisnis antara dua pihak yang memiliki kepentingan bisnis
+B. Transaksi antara pelanggan dan pelanggan
+C. Transaksi antara pelanggan dan perusahaan
+D. Transaksi antara perusahaan dan pemerintah saja
+
+15. Manakah yang merupakan karakteristik B2B?
+
+A. Tidak terdapat hubungan bisnis antara pihak yang bertransaksi
+B. Hanya dilakukan untuk transaksi pribadi
+C. Adanya hubungan bisnis dan proses bisnis yang terintegrasi
+D. Selalu dilakukan tanpa kontrak kerja
+
+16. Apa yang dimaksud dengan E-Commerce Business to Consumer (B2C)?
+
+A. Pelanggan menjadi penjual dan perusahaan menjadi pembeli
+B. Transaksi antara dua perusahaan
+C. Transaksi antara dua pelanggan
+D. Transaksi antara pelaku bisnis dan pelanggan
+
+17. Dalam model B2C, siapa yang berinteraksi secara langsung?
+
+A. Dua perusahaan
+B. Produsen, supplier, atau distributor dengan pelanggan
+C. Dua pelanggan
+D. Dua instansi pemerintah
+
+18. Apa yang dimaksud dengan E-Commerce Consumer to Business (C2B)?
+
+A. Pelanggan bertindak sebagai penjual dan perusahaan sebagai pembeli
+B. Perusahaan bertindak sebagai penjual dan pelanggan sebagai pembeli
+C. Perusahaan menjual produk kepada perusahaan lain
+D. Pelanggan membeli produk dari pelanggan lain
+
+19. Jenis bisnis C2B dalam materi disebut banyak didominasi oleh bidang ...
+
+A. Manufaktur skala besar
+B. Pertambangan
+C. Jasa
+D. Transportasi umum
+
+20. Apa yang dimaksud dengan tugas manajemen dalam organisasi?
+
+A. Mengelola perangkat komputer saja
+B. Mengatur seluruh transaksi pelanggan secara langsung
+C. Menghilangkan seluruh proses bisnis
+D. Memahami situasi organisasi, membuat keputusan, dan merumuskan tindakan untuk memecahkan masalah
+
+Kunci Jawaban Modul 2:
+
+1. B | 2. A | 3. C | 4. D | 5. B  
+6. A | 7. C | 8. D | 9. B | 10. A  
+11. C | 12. D | 13. B | 14. A | 15. C  
+16. D | 17. B | 18. A | 19. C | 20. D
+
+Modul 3 — 03 PBL DAN SDLC
+1. Apa kepanjangan dari PBL?
+
+A. Project-Based Learning
+B. Program-Based Language
+C. Process Business Learning
+D. Project Business Logic
+
+2. Apa yang dimaksud dengan Project-Based Learning?
+
+A. Pembelajaran yang hanya berfokus pada teori
+B. Pembelajaran yang menjadikan proyek atau kegiatan nyata sebagai fokus utama
+C. Pembelajaran tanpa kegiatan praktik
+D. Pembelajaran yang hanya dilakukan secara individu
+
+3. Dalam PBL, siapa yang menjadi pusat pembelajaran?
+
+A. Guru
+B. Dosen
+C. Siswa atau mahasiswa
+D. Pengelola institusi
+
+4. Dalam pendekatan PBL, peran guru atau dosen adalah sebagai ...
+
+A. Pengawas administrasi
+B. Pengguna akhir proyek
+C. Pengganti seluruh pekerjaan mahasiswa
+D. Fasilitator atau mentor
+
+5. Apa yang dimaksud dengan Driving Question dalam PBL?
+
+A. Pertanyaan atau masalah mendasar yang memicu investigasi dan pencarian solusi
+B. Pertanyaan untuk menguji hafalan saja
+C. Pertanyaan yang diberikan setelah proyek selesai
+D. Pertanyaan yang tidak berkaitan dengan proyek
+
+6. Manakah yang merupakan tujuan PBL?
+
+A. Mengurangi kemampuan komunikasi
+B. Meningkatkan kemampuan pemecahan masalah
+C. Menghindari kerja sama tim
+D. Menghilangkan kegiatan eksplorasi
+
+7. Apa kepanjangan dari SDLC?
+
+A. System Data Learning Control
+B. Software Design Logic Computer
+C. Software Development Life Cycle
+D. System Development Language Code
+
+8. Apa yang dimaksud dengan SDLC?
+
+A. Metode untuk membuat desain grafis
+B. Proses untuk mengelola jaringan komputer saja
+C. Metode untuk menghapus data sistem
+D. Kerangka kerja yang memandu pengembangan, pengujian, penerapan, dan pemeliharaan perangkat lunak
+
+9. Apa kegiatan utama dalam tahap Planning?
+
+A. Mengidentifikasi masalah, tujuan, dan ruang lingkup proyek
+B. Menjalankan aplikasi ke pengguna akhir
+C. Memperbaiki bug setelah aplikasi digunakan
+D. Membuat laporan pengujian akhir
+
+10. Apa tujuan studi kelayakan (Feasibility Study)?
+
+A. Menentukan warna antarmuka
+B. Menganalisis kelayakan proyek dari berbagai aspek
+C. Membuat kode program
+D. Menguji setiap fungsi program
+
+11. Tahap Requirements Analysis berfokus pada ...
+
+A. Pemilihan warna aplikasi
+B. Peluncuran sistem
+C. Memahami kebutuhan yang harus dipenuhi oleh sistem
+D. Pemeliharaan sistem setelah digunakan
+
+12. Manakah yang termasuk metode pengumpulan data kebutuhan sistem?
+
+A. Menghapus database
+B. Melakukan deployment
+C. Menulis kode program
+D. Wawancara, kuesioner, observasi, dan studi dokumen
+
+13. Apa yang dimaksud dengan kebutuhan fungsional?
+
+A. Kebutuhan yang menjelaskan apa yang harus dilakukan sistem
+B. Kebutuhan yang menjelaskan warna perangkat keras
+C. Kebutuhan yang menjelaskan biaya organisasi saja
+D. Kebutuhan yang menjelaskan lokasi pengguna
+
+14. Apa yang dimaksud dengan kebutuhan non-fungsional?
+
+A. Daftar nama pengguna
+B. Kebutuhan yang berkaitan dengan kualitas sistem, seperti kinerja dan keamanan
+C. Daftar seluruh fitur aplikasi
+D. Daftar aktivitas pengembang
+
+15. Apa hasil utama dari tahap Design?
+
+A. Laporan bug
+B. Data pengguna akhir
+C. Cetak biru atau rancangan arsitektur sistem
+D. Aplikasi yang sudah digunakan secara resmi
+
+16. Apa yang dilakukan pada tahap Implementation/Coding?
+
+A. Mengidentifikasi kebutuhan pengguna
+B. Menentukan ruang lingkup proyek
+C. Membuat dokumen perencanaan
+D. Mengubah desain menjadi kode program yang berfungsi
+
+17. Apa tujuan Unit Testing dalam tahap pengembangan?
+
+A. Menguji setiap modul atau komponen program secara terpisah
+B. Menguji seluruh organisasi
+C. Menguji kepuasan pelanggan terhadap produk
+D. Menguji proses bisnis perusahaan
+
+18. Apa yang dimaksud dengan bisnis proses?
+
+A. Kumpulan perangkat keras dalam organisasi
+B. Serangkaian aktivitas yang saling terkait untuk menghasilkan produk atau layanan
+C. Kumpulan data tanpa tujuan
+D. Proses untuk membuat desain antarmuka
+
+19. Mengapa pemahaman bisnis proses penting dalam perancangan sistem informasi?
+
+A. Agar pengembang tidak perlu mengetahui pengguna
+B. Agar semua proses dilakukan secara manual
+C. Untuk menentukan fitur, mengidentifikasi pengguna, dan menemukan masalah
+D. Untuk menghilangkan seluruh aktivitas bisnis
+
+20. Apa perbedaan umum metode Waterfall dan Agile?
+
+A. Waterfall tidak memiliki tahapan pengembangan
+B. Agile hanya digunakan untuk perangkat keras
+C. Keduanya tidak memiliki proses pengujian
+D. Waterfall bersifat sekuensial, sedangkan Agile menggunakan pendekatan iteratif
+
+Kunci Jawaban Modul 3:
+
+1. A | 2. B | 3. C | 4. D | 5. A  
+6. B | 7. C | 8. D | 9. A | 10. B  
+11. C | 12. D | 13. A | 14. B | 15. C  
+16. D | 17. A | 18. B | 19. C | 20. D
+Modul 4 — 04 USER REQUIREMENTS
+1. Apa yang dimaksud dengan User Requirements?
+
+A. Kebutuhan perangkat keras pengembang
+B. Kebutuhan dan harapan pengguna terhadap sistem
+C. Daftar bahasa pemrograman
+D. Daftar biaya operasional perusahaan
+
+2. Siapa yang disebut stakeholder dalam pengembangan sistem?
+
+A. Hanya programmer
+B. Hanya pemilik perusahaan
+C. Pihak yang menggunakan, mengelola, atau terpengaruh oleh sistem
+D. Hanya pengguna internet
+
+3. Mengapa stakeholder perlu diidentifikasi sejak awal?
+
+A. Agar kebutuhan dari pihak-pihak terkait dapat dikumpulkan
+B. Agar jumlah pengguna dapat dikurangi
+C. Agar sistem dapat langsung diluncurkan
+D. Agar pengujian tidak diperlukan
+
+4. Apa tujuan wawancara dalam pengumpulan kebutuhan pengguna?
+
+A. Membuat desain database
+B. Menguji keamanan sistem
+C. Menghapus kebutuhan yang sudah ada
+D. Menggali kebutuhan dan masalah yang dihadapi pengguna
+
+5. Apa kepanjangan FGD?
+
+A. Functional Group Design
+B. Focus Group Discussion
+C. Final General Document
+D. Framework Group Development
+
+6. Apa yang dimaksud dengan Shadowing?
+
+A. Mengamati secara langsung aktivitas pengguna dalam melakukan pekerjaannya
+B. Menguji sistem tanpa pengguna
+C. Membuat rancangan database
+D. Mengubah kebutuhan menjadi kode program
+
+7. Apa tujuan dokumentasi kebutuhan pengguna?
+
+A. Menghilangkan seluruh kebutuhan
+B. Membuat sistem menjadi lebih kompleks
+C. Mencatat kebutuhan secara jelas dan terstruktur
+D. Menggantikan proses validasi
+
+8. Kebutuhan fungsional menjelaskan ...
+
+A. Bagaimana warna aplikasi ditampilkan
+B. Berapa biaya pengembangan sistem
+C. Siapa yang menjadi pemilik perusahaan
+D. Apa yang harus dilakukan oleh sistem
+
+9. Manakah contoh kebutuhan fungsional?
+
+A. Sistem harus memiliki waktu respons kurang dari tiga detik
+B. Sistem harus dapat mencetak laporan penjualan bulanan
+C. Sistem harus menggunakan otentikasi dua faktor
+D. Sistem harus memiliki tingkat keamanan tinggi
+
+10. Kebutuhan non-fungsional menjelaskan ...
+
+A. Kualitas atau bagaimana sistem bekerja
+B. Daftar seluruh pengguna sistem
+C. Daftar aktivitas pelanggan
+D. Nama pengembang aplikasi
+
+11. Manakah contoh kebutuhan non-fungsional?
+
+A. Sistem dapat menambahkan data pelanggan
+B. Sistem dapat menghapus data produk
+C. Sistem dapat diakses dalam waktu kurang dari tiga detik
+D. Sistem dapat menampilkan laporan penjualan
+
+12. Apa yang dimaksud dengan User Story?
+
+A. Dokumen yang hanya berisi kode program
+B. Diagram hubungan antarentitas
+C. Laporan hasil pengujian
+D. Kebutuhan yang ditulis dari perspektif pengguna
+
+13. Format User Story yang sesuai dengan materi adalah ...
+
+A. Sebagai sistem, saya ingin membuat kode
+B. Sebagai [peran pengguna], saya ingin [kebutuhan], agar [tujuan]
+C. Sebagai programmer, saya ingin menghapus seluruh data
+D. Sebagai database, saya ingin menjalankan aplikasi
+
+14. Dalam MoSCoW Method, apa arti Must Have?
+
+A. Kebutuhan yang wajib ada
+B. Kebutuhan yang boleh ditambahkan
+C. Kebutuhan yang tidak diperlukan saat ini
+D. Kebutuhan yang tidak penting
+
+15. Apa arti Should Have dalam MoSCoW Method?
+
+A. Tidak diperlukan saat ini
+B. Wajib ada tanpa pengecualian
+C. Sebaiknya ada
+D. Tidak boleh diimplementasikan
+
+16. Apa arti Could Have dalam MoSCoW Method?
+
+A. Kebutuhan utama
+B. Kebutuhan yang wajib diselesaikan
+C. Kebutuhan yang harus dihapus
+D. Kebutuhan yang boleh ada
+
+17. Apa arti Won't Have dalam MoSCoW Method?
+
+A. Kebutuhan yang wajib ada
+B. Kebutuhan yang tidak diperlukan saat ini
+C. Kebutuhan yang harus segera dibuat
+D. Kebutuhan yang harus diuji terlebih dahulu
+
+18. Apa tujuan validasi dan verifikasi kebutuhan?
+
+A. Memastikan kebutuhan sesuai, konsisten, dan dapat diterapkan
+B. Menghilangkan seluruh kebutuhan pengguna
+C. Mengubah seluruh kebutuhan menjadi fitur tambahan
+D. Mengurangi keterlibatan stakeholder
+
+19. Apa yang dimaksud dengan sign-off resmi?
+
+A. Proses menghapus dokumen kebutuhan
+B. Proses melakukan pengujian aplikasi
+C. Persetujuan resmi dari perwakilan pengguna atau sponsor proyek
+D. Proses membuat database baru
+
+20. Apa kepanjangan dari 4 C's dalam prinsip kualitas requirements?
+
+A. Cost, Code, Control, Create
+B. Computer, Customer, Company, Communication
+C. Coding, Checking, Creating, Completing
+D. Clear, Complete, Consistent, Correct
+
+Kunci Jawaban Modul 4:
+
+1. B | 2. C | 3. A | 4. D | 5. B  
+6. A | 7. C | 8. D | 9. B | 10. A  
+11. C | 12. D | 13. B | 14. A | 15. C  
+16. D | 17. B | 18. A | 19. C | 20. D
+Modul 5 — 05 DATA FLOW DIAGRAM (DFD)
+1. Apa kepanjangan dari DFD?
+
+A. Data Flow Diagram
+B. Database Flow Design
+C. Data Function Development
+D. Digital Flow Document
+
+2. Apa yang dimaksud dengan Data Flow Diagram?
+
+A. Diagram untuk menggambarkan struktur tabel database
+B. Diagram untuk menggambarkan tampilan antarmuka
+C. Diagram yang menggambarkan aliran data dari suatu proses atau sistem informasi
+D. Diagram untuk menggambarkan jaringan komputer
+
+3. Apa tujuan utama penggunaan DFD?
+
+A. Menentukan warna aplikasi
+B. Menggambarkan aliran data, proses, dan penyimpanan data
+C. Mengatur tampilan halaman web
+D. Menentukan bahasa pemrograman
+
+4. Apa yang dimaksud dengan External Entity?
+
+A. Tempat penyimpanan data
+B. Proses yang mengubah data
+C. Aliran data dalam sistem
+D. Pihak di luar sistem yang berinteraksi dengan sistem
+
+5. Manakah contoh External Entity?
+
+A. Pelanggan yang menggunakan aplikasi
+B. Tabel database
+C. Proses verifikasi login
+D. Data transaksi yang disimpan
+
+6. Apa fungsi Process dalam DFD?
+
+A. Menyimpan data tanpa perubahan
+B. Menghubungkan dua entitas tanpa proses
+C. Mengubah input menjadi output dengan format berbeda
+D. Menampilkan simbol database
+
+7. Apa yang dimaksud dengan Data Store?
+
+A. Pihak yang menggunakan aplikasi
+B. File atau tempat penyimpanan data untuk proses selanjutnya
+C. Aliran informasi dari sistem
+D. Proses untuk mengubah data
+
+8. Apa yang dimaksud dengan Data Flow?
+
+A. Tempat penyimpanan data
+B. Pengguna di luar sistem
+C. Proses pengolahan data
+D. Arus data yang mengalir antara entitas, proses, dan data store
+
+9. Ada berapa komponen utama DFD yang dijelaskan dalam materi?
+
+A. Empat
+B. Dua
+C. Tiga
+D. Lima
+
+10. Apa yang dimaksud dengan Diagram Konteks?
+
+A. Diagram yang menggambarkan seluruh tabel database
+B. Diagram yang menjelaskan setiap proses secara terperinci
+C. Diagram tingkat paling rendah yang menggambarkan interaksi sistem dengan entitas eksternal
+D. Diagram yang menggambarkan struktur organisasi
+
+11. Apa saja yang terdapat dalam Diagram Konteks?
+
+A. Banyak proses dan data store
+B. Entitas luar, sistem, dan aliran data
+C. Hanya tabel database
+D. Hanya proses internal
+
+12. Apa yang dimaksud dengan Diagram Nol?
+
+A. Diagram yang hanya menampilkan pengguna
+B. Diagram yang menggambarkan struktur tabel
+C. Diagram yang menggambarkan tampilan aplikasi
+D. Diagram yang merincikan proses utama dari Diagram Konteks
+
+13. Apa yang dimaksud dengan Diagram Rinci?
+
+A. Diagram yang menjelaskan proses secara lebih detail dari level sebelumnya
+B. Diagram yang hanya menampilkan entitas luar
+C. Diagram yang menggambarkan jaringan internet
+D. Diagram yang menampilkan laporan keuangan
+
+14. Bagaimana penamaan proses pada Diagram Nol sebaiknya dibuat?
+
+A. Menggunakan nama orang
+B. Menggunakan nama tabel
+C. Menggunakan nomor dan nama berupa kata kerja
+D. Menggunakan nama perangkat keras
+
+15. Apa aturan jumlah aliran data pada Diagram Konteks dan Diagram Nol?
+
+A. Diagram Nol harus memiliki aliran data lebih sedikit
+B. Jumlah dan nama aliran data harus sama
+C. Diagram Konteks tidak boleh memiliki aliran data
+D. Keduanya tidak harus memiliki kesesuaian
+
+16. Dalam Diagram Nol, aliran data input harus ...
+
+A. Langsung menuju pengguna
+B. Dihapus setelah diterima
+C. Langsung menjadi informasi tanpa proses
+D. Masuk melalui proses dan disimpan dalam data store
+
+17. Apa yang dimaksud dengan proses primitive?
+
+A. Proses yang tidak dapat dirinci lagi
+B. Proses yang belum memiliki input
+C. Proses yang tidak memiliki output
+D. Proses yang tidak membutuhkan data
+
+18. Berapa maksimum proses yang dijelaskan dalam Diagram Nol menurut materi?
+
+A. Tiga proses
+B. Lima proses
+C. Tujuh proses
+D. Sepuluh proses
+
+19. Jika proses nomor 2 dirinci, bagaimana contoh penomorannya?
+
+A. 1.1, 1.2, 1.3
+B. 2.1, 2.2, 2.3
+C. 3.1, 3.2, 3.3
+D. 4.1, 4.2, 4.3
+
+20. Manakah contoh proses manipulasi data yang disebutkan dalam materi?
+
+A. Mengirim, menerima, dan mencetak
+B. Login, logout, dan registrasi
+C. Membuat, mengirim, dan menghapus pengguna
+D. Tambah, rubah, hapus, dan baca data
+
+Kunci Jawaban Modul 5:
+
+1. A | 2. C | 3. B | 4. D | 5. A  
+6. C | 7. B | 8. D | 9. A | 10. C  
+11. B | 12. D | 13. A | 14. C | 15. B  
+16. D | 17. A | 18. C | 19. B | 20. D
+Modul 6 — 06 ENTITY RELATIONSHIP DIAGRAM (ERD)
+1. Apa kepanjangan dari ERD?
+
+A. Entity Relationship Diagram
+B. Entity Record Database
+C. Electronic Relationship Data
+D. Entity Reference Design
+
+2. Apa fungsi utama ERD?
+
+A. Menggambarkan aliran data dalam proses bisnis
+B. Menggambarkan tampilan antarmuka pengguna
+C. Menggambarkan struktur logis basis data
+D. Menggambarkan jaringan komputer
+
+3. Apa yang dimaksud dengan Entity dalam ERD?
+
+A. Aliran data antarproses
+B. Objek atau konsep penting yang direpresentasikan dalam basis data
+C. Perintah untuk menghapus data
+D. Hubungan antara pengguna dan aplikasi
+
+4. Apa yang dimaksud dengan Attribute?
+
+A. Garis penghubung antarentitas
+B. Simbol untuk menunjukkan proses
+C. Tempat penyimpanan data
+D. Properti atau karakteristik dari suatu entitas
+
+5. Apa yang dimaksud dengan Relationship?
+
+A. Hubungan antara entitas satu dengan entitas lainnya
+B. Kumpulan atribut dalam tabel
+C. Identitas unik pengguna
+D. Data yang tidak memiliki hubungan
+
+6. Bagaimana entitas biasanya direpresentasikan dalam ERD?
+
+A. Lingkaran
+B. Garis putus-putus
+C. Kotak atau persegi panjang
+D. Segitiga
+
+7. Bagaimana atribut direpresentasikan dalam materi ERD Crow's Foot?
+
+A. Menggunakan simbol panah
+B. Teks di dalam kotak entitas
+C. Menggunakan simbol lingkaran
+D. Menggunakan garis penghubung
+
+8. Apa fungsi Primary Key dalam suatu entitas?
+
+A. Menghubungkan seluruh aplikasi ke internet
+B. Menyimpan seluruh data yang sama
+C. Menghapus data secara otomatis
+D. Menjadi kunci utama untuk mengidentifikasi data
+
+9. Apa kepanjangan dari PK?
+
+A. Primary Key
+B. Private Knowledge
+C. Process Key
+D. Primary Knowledge
+
+10. Apa yang dimaksud dengan notasi Crow's Foot?
+
+A. Metode untuk membuat desain antarmuka
+B. Metode untuk menggambarkan aliran data
+C. Metode ERD untuk merepresentasikan kardinalitas menggunakan simbol seperti kaki gagak
+D. Metode untuk menguji aplikasi
+
+11. Apa yang dimaksud dengan kardinalitas dalam ERD?
+
+A. Jumlah atribut dalam suatu entitas
+B. Jumlah minimum dan maksimum entitas yang dapat berpartisipasi dalam relasi
+C. Jumlah tabel dalam database
+D. Jumlah pengguna sistem
+
+12. Notasi kardinalitas Crow's Foot terdiri dari ...
+
+A. Nama entitas dan atribut
+B. Primary Key dan Foreign Key
+C. Tabel dan kolom
+D. Kardinalitas minimum dan maksimum
+
+13. Di mana notasi kardinalitas diletakkan?
+
+A. Di ujung garis relasi dekat entitas yang berpartisipasi
+B. Di dalam nama database
+C. Di tengah nama atribut
+D. Di luar diagram
+
+14. Apa fungsi garis penghubung dalam ERD?
+
+A. Menunjukkan proses pengolahan data
+B. Menunjukkan aliran data dari pengguna
+C. Menunjukkan relasi antara entitas
+D. Menunjukkan lokasi penyimpanan file
+
+15. Manakah contoh entitas yang disebutkan dalam materi?
+
+A. LOGIN dan LOGOUT
+B. MAHASISWA dan BUKU
+C. TAMBAH dan HAPUS
+D. INPUT dan OUTPUT
+
+16. Apa perangkat lunak yang disebutkan dalam materi untuk membuat ERD?
+
+A. Microsoft Word dan Excel
+B. Visual Studio Code dan Notepad
+C. Adobe Photoshop dan Illustrator
+D. MySQL Workbench dan Microsoft Visio
+
+17. Apa hasil penggunaan MySQL Workbench dalam pembuatan ERD menurut materi?
+
+A. Tabel database dan ERD
+B. Aplikasi web dan laporan
+C. Diagram jaringan dan kode program
+D. Dokumen kebutuhan dan test case
+
+18. Jika tabel database sudah dibuat sebelumnya, bagaimana cara mengimpornya ke MySQL Workbench untuk membuat ERD?
+
+A. File → Export
+B. Edit → Preferences
+C. Database → Reverse Engineer
+D. View → Refresh
+
+19. Apa fungsi Reverse Engineer pada MySQL Workbench dalam konteks materi?
+
+A. Menghapus tabel database
+B. Mengimpor struktur database yang sudah ada untuk menghasilkan ERD
+C. Mengubah ERD menjadi desain antarmuka
+D. Menguji keamanan database
+
+20. Apa keunggulan penggunaan notasi Crow's Foot?
+
+A. Menghilangkan kebutuhan entitas
+B. Menghapus seluruh atribut
+C. Menggantikan fungsi database
+D. Mempermudah pembacaan dan representasi kardinalitas dalam ERD
+
+Kunci Jawaban Modul 6:
+
+1. A | 2. C | 3. B | 4. D | 5. A  
+6. C | 7. B | 8. D | 9. A | 10. C  
+11. B | 12. D | 13. A | 14. C | 15. B  
+16. D | 17. A | 18. C | 19. B | 20. D
+Modul 7 — 07 TESTING
+1. Apa yang dimaksud dengan Software Testing?
+
+A. Proses membuat desain antarmuka
+B. Proses mengelola database
+C. Proses mengevaluasi fungsionalitas aplikasi untuk menemukan bug atau kecacatan
+D. Proses menentukan biaya proyek
+
+2. Mengapa testing penting dalam SDLC?
+
+A. Untuk memastikan aplikasi memenuhi persyaratan dan bekerja sesuai harapan
+B. Untuk menghilangkan kebutuhan pengguna
+C. Untuk menggantikan proses pengembangan
+D. Untuk menghapus seluruh data aplikasi
+
+3. Apa tujuan utama testing?
+
+A. Menambah jumlah fitur tanpa perencanaan
+B. Mengurangi dokumentasi proyek
+C. Mempercepat proses desain saja
+D. Memastikan aplikasi memenuhi persyaratan dan memberikan pengalaman yang baik
+
+4. Apa tahapan pertama dalam proses testing menurut materi?
+
+A. Test Execution
+B. Planning
+C. Reporting
+D. Test Environment Setup
+
+5. Apa output utama dari tahap Planning?
+
+A. Test Summary Report
+B. Test Script
+C. Test Plan
+D. Defect Report
+
+6. Apa kegiatan utama dalam tahap Test Case Design?
+
+A. Membuat skenario, langkah pengujian, data uji, dan hasil yang diharapkan
+B. Menginstal aplikasi ke server produksi
+C. Membuat laporan keuangan
+D. Menentukan struktur organisasi
+
+7. Apa yang dimaksud dengan Test Case?
+
+A. Dokumen untuk mengelola anggaran
+B. Daftar pengguna aplikasi
+C. Diagram hubungan antarentitas
+D. Kasus atau skenario pengujian yang digunakan untuk memeriksa sistem
+
+8. Apa yang dimaksud dengan Test Script?
+
+A. Dokumen untuk menentukan kebutuhan pengguna
+B. Skrip atau instruksi pengujian, terutama untuk pengujian otomatis
+C. Laporan hasil pemeliharaan
+D. Dokumen untuk membuat desain database
+
+9. Apa tujuan Test Environment Setup?
+
+A. Membuat kebutuhan sistem baru
+B. Menentukan harga produk
+C. Menyiapkan perangkat keras, perangkat lunak, dan konfigurasi jaringan untuk pengujian
+D. Membuat laporan hasil wawancara
+
+10. Mengapa lingkungan pengujian sebaiknya menyerupai lingkungan produksi?
+
+A. Agar kondisi pengujian mendekati lingkungan nyata pengguna
+B. Agar pengujian dapat dilewati
+C. Agar sistem tidak membutuhkan pengujian ulang
+D. Agar aplikasi hanya berjalan di komputer pengembang
+
+11. Apa yang dilakukan pada tahap Test Execution?
+
+A. Menentukan ruang lingkup proyek
+B. Membuat desain aplikasi
+C. Mengumpulkan kebutuhan pengguna
+D. Menjalankan kasus uji pada lingkungan yang telah disiapkan
+
+12. Apa yang harus dilakukan jika pengujian menemukan kegagalan?
+
+A. Menghapus seluruh test case
+B. Mencatat defect atau bug secara detail
+C. Langsung meluncurkan aplikasi
+D. Menghentikan seluruh dokumentasi
+
+13. Apa output dari tahap pelaporan testing?
+
+A. User Story
+B. Entity Relationship Diagram
+C. Test Summary Report
+D. Data Flow Diagram
+
+14. Apa yang dimaksud dengan Unit Testing?
+
+A. Pengujian bagian terkecil dari kode, seperti fungsi atau metode
+B. Pengujian seluruh sistem oleh pengguna akhir
+C. Pengujian hubungan antara perusahaan
+D. Pengujian performa jaringan internet saja
+
+15. Apa yang menjadi fokus Integration Testing?
+
+A. Tampilan antarmuka aplikasi
+B. Kecepatan komputer pengguna
+C. Keamanan fisik server
+D. Interaksi dan komunikasi antara unit-unit yang terpisah
+
+16. Apa yang dimaksud dengan System Testing?
+
+A. Pengujian satu fungsi secara terpisah
+B. Pengujian aplikasi secara keseluruhan
+C. Pengujian kebutuhan setiap stakeholder
+D. Pengujian struktur organisasi
+
+17. Apa tujuan Acceptance Testing?
+
+A. Menguji setiap baris kode oleh programmer
+B. Menguji satu tabel database
+C. Memastikan aplikasi memenuhi kebutuhan bisnis dan siap digunakan
+D. Menguji perangkat keras komputer saja
+
+18. Siapa yang melakukan User Acceptance Testing (UAT)?
+
+A. Pengguna nyata atau pengguna akhir
+B. Hanya programmer
+C. Hanya administrator database
+D. Hanya pengelola jaringan
+
+19. Apa perbedaan Alpha Testing dan Beta Testing menurut materi?
+
+A. Alpha dilakukan pengguna akhir, Beta dilakukan programmer
+B. Keduanya hanya dilakukan di lingkungan pengembangan
+C. Alpha dan Beta merupakan pengujian database
+D. Alpha dilakukan di lingkungan pengembangan, sedangkan Beta di lingkungan nyata oleh kelompok kecil pengguna
+
+20. Apa yang dimaksud dengan Regression Testing?
+
+A. Menguji aplikasi sebelum dibuat
+B. Menguji ulang fitur yang sebelumnya berhasil setelah ada perubahan kode
+C. Menguji kebutuhan pengguna baru
+D. Menguji jaringan komputer tanpa aplikasi
+
+Kunci Jawaban Modul 7:
+
+1. C | 2. A | 3. D | 4. B | 5. C  
+6. A | 7. D | 8. B | 9. C | 10. A  
+11. D | 12. B | 13. C | 14. A | 15. D  
+16. B | 17. C | 18. A | 19. D | 20. B

@@ -32,14 +32,13 @@ CREATE TABLE IF NOT EXISTS submaterial_progress (
 SQL);
 
 $modules = [
-    ['MODUL-01', 'Konsep Dasar Sistem Informasi', 'Memahami pengertian, komponen, dan penerapan sistem informasi.', ['Pengertian Sistem Informasi', 'Data, Informasi, dan Pengetahuan', 'Komponen Sistem Informasi', 'Jenis-Jenis Sistem Informasi', 'Penerapan Sistem Informasi dalam Organisasi']],
-    ['MODUL-02', 'Sistem Informasi untuk Bisnis', 'Menganalisis peran sistem informasi dalam mendukung proses dan keputusan bisnis.', ['Pengertian Sistem Informasi Bisnis', 'Peran Sistem Informasi dalam Bisnis', 'Manfaat Sistem Informasi bagi Organisasi', 'Kelebihan dan Kekurangan Sistem Informasi']],
-    ['MODUL-03', 'Software Development Life Cycle (SDLC)', 'Memahami tahapan dan metodologi pengembangan sistem perangkat lunak.', ['Pengertian SDLC', 'Tahapan Pengembangan Sistem', 'Metode Waterfall', 'Metode Prototype', 'Pemilihan Metodologi Pengembangan']],
-    ['MODUL-04', 'Perencanaan dan Proposal Proyek', 'Merancang dasar perencanaan proyek sistem informasi secara terstruktur.', ['Identifikasi Permasalahan', 'Analisis Kebutuhan Proyek', 'Penentuan Tujuan Sistem', 'Penyusunan Proposal Sistem Informasi', 'Pembentukan Tim Proyek']],
-    ['MODUL-05', 'Analisis Kebutuhan Sistem', 'Mengidentifikasi dan mendokumentasikan kebutuhan pengguna dan sistem.', ['Pengumpulan Data', 'Identifikasi Kebutuhan Pengguna', 'Kebutuhan Fungsional', 'Kebutuhan Nonfungsional', 'Analisis Permasalahan Sistem']],
-    ['MODUL-06', 'Data Flow Diagram (DFD)', 'Memodelkan aliran data proses organisasi menggunakan DFD.', ['Pengertian DFD', 'Simbol DFD', 'Diagram Konteks', 'DFD Level 0 dan Level 1', 'Studi Kasus Pembuatan DFD']],
-    ['MODUL-07', 'Entity Relationship Diagram (ERD)', 'Merancang struktur basis data melalui entitas, atribut, relasi, dan normalisasi.', ['Pengertian ERD', 'Entitas dan Atribut', 'Relasi dan Kardinalitas', 'Penyusunan ERD', 'Normalisasi Database']],
-    ['MODUL-08', 'Implementasi dan Pengujian Sistem', 'Menerapkan, menguji, mendemonstrasikan, dan mengevaluasi sistem informasi.', ['Perancangan Sistem', 'Implementasi Sistem Informasi', 'Pengujian Sistem', 'Metode Pengujian', 'Demonstrasi dan Evaluasi Aplikasi']],
+    ['MODUL-01', 'Sistem Informasi', 'Mengenal bagaimana data diolah menjadi informasi dan pengetahuan melalui komponen sistem untuk mendukung organisasi.', 'Fundamental', ['Data, Informasi, dan Pengetahuan', 'Pengertian dan Komponen Sistem Informasi', 'Cara Kerja Sistem Informasi', 'Manfaat Sistem Informasi', 'Jenis Organisasi dan Penerapannya']],
+    ['MODUL-02', 'Sistem Informasi untuk Bisnis', 'Memahami peran teknologi dan sistem informasi dalam proses bisnis, layanan, dan pengambilan keputusan.', 'Bisnis', ['Teknologi Informasi dan Sistem Informasi', 'TPS, MIS, DSS, dan EIS', 'Manfaat SI bagi Bisnis', 'Contoh Penerapan Sistem Informasi', 'Dampak Sistem Informasi pada Keputusan Bisnis']],
+    ['MODUL-03', 'Project-Based Learning dan SDLC', 'Mempelajari pengembangan sistem melalui proyek, proses bisnis, tahapan SDLC, dan beragam metodologi.', 'Pengembangan', ['Project-Based Learning dan Proses Bisnis', 'Tahapan SDLC', 'Agile dan Waterfall', 'RAD dan Prototyping', 'DevOps dan Pemilihan Metodologi']],
+    ['MODUL-04', 'User Requirements', 'Menggali, merumuskan, memprioritaskan, dan memvalidasi kebutuhan para pemangku kepentingan.', 'Analisis', ['Stakeholder dan Kebutuhan Pengguna', 'Kebutuhan Fungsional dan Nonfungsional', 'User Stories', 'Prioritas MoSCoW', 'Validasi Kebutuhan dan 4 Cs']],
+    ['MODUL-05', 'Dataflow Diagram (DFD)', 'Menganalisis kebutuhan sistem dan memvisualisasikan aliran data melalui notasi serta level DFD.', 'Analisis', ['Analisis Sistem dan Kebutuhan', 'Komponen dan Notasi DFD', 'Diagram Konteks', 'DFD Level 0 dan Level 1', 'Contoh Pemodelan Aliran Data']],
+    ['MODUL-06', 'Entity Relationship Diagram (ERD)', 'Merancang model data dengan entitas, atribut, relasi, dan kardinalitas menggunakan notasi Crow’s Foot.', 'Basis Data', ['Konsep Entity Relationship Diagram', 'Entitas dan Atribut', 'Relasi dan Kardinalitas', 'Notasi Crow’s Foot', 'Pembuatan ERD dan Perangkat Bantu']],
+    ['MODUL-07', 'Testing', 'Memahami tujuan, tahapan, level, dan metode pengujian serta menyusun laporan hasil testing.', 'Pengujian', ['Tujuan dan Tahapan Pengujian', 'Level Pengujian Sistem', 'Metode dan Teknik Testing', 'Pelaksanaan dan Evaluasi Hasil', 'Struktur Laporan Pengujian']],
 ];
 
 $findMaterial = $pdo->prepare('SELECT id FROM materials WHERE code = :code LIMIT 1');
@@ -64,6 +63,9 @@ $updateSub = $pdo->prepare(
 );
 
 $quizFind = $pdo->prepare('SELECT id FROM quizzes WHERE material_id=:material_id LIMIT 1');
+$updateQuiz = $pdo->prepare(
+    'UPDATE quizzes SET title=:title, meta_info=:meta_info, total_questions=:total_questions WHERE id=:id'
+);
 $insertQuiz = $pdo->prepare(
     'INSERT INTO quizzes (material_id, title, meta_info, total_questions, duration_minutes, is_published)
      VALUES (:material_id, :title, :meta_info, :total_questions, 15, 1)'
@@ -73,7 +75,7 @@ $insertQuestion = $pdo->prepare(
      VALUES (:quiz_id, :question_text, :option_a, :option_b, :option_c, :option_d, :correct_option, :explanation, :sort_order)'
 );
 
-foreach ($modules as $moduleIndex => [$code, $title, $summary, $subtitles]) {
+foreach ($modules as $moduleIndex => [$code, $title, $summary, $category, $subtitles]) {
     $moduleNumber = $moduleIndex + 1;
     $findMaterial->execute(['code' => $code]);
     $materialId = $findMaterial->fetchColumn();
@@ -81,10 +83,10 @@ foreach ($modules as $moduleIndex => [$code, $title, $summary, $subtitles]) {
     $materialParams = [
         'code' => $code,
         'title' => $title,
-        'category' => 'Sistem Informasi',
+        'category' => $category,
         'tag' => 'Modul ' . $moduleNumber,
         'meta_label' => $moduleNumber . ' Modul',
-        'file_info' => count($subtitles) . ' submateri',
+        'file_info' => count($subtitles) . ' topik • PDF',
         'summary' => $summary,
         'about' => $summary,
         'topics_json' => $topicsJson,
@@ -141,77 +143,112 @@ foreach ($modules as $moduleIndex => [$code, $title, $summary, $subtitles]) {
 
     $quizFind->execute(['material_id' => (int)$materialId]);
     $quizId = $quizFind->fetchColumn();
-    if (!$quizId) {
+    if ($quizId) {
+        $updateQuiz->execute([
+            'title' => 'Kuis ' . $title,
+            'meta_info' => 'Evaluasi Modul ' . $moduleNumber,
+            'total_questions' => 20,
+            'id' => (int)$quizId,
+        ]);
+    } else {
         $insertQuiz->execute([
             'material_id' => (int)$materialId,
             'title' => 'Kuis ' . $title,
             'meta_info' => 'Evaluasi Modul ' . $moduleNumber,
-            'total_questions' => 5,
+            'total_questions' => 20,
         ]);
         $quizId = (int)$pdo->lastInsertId();
+    }
 
-        $questions = [
-            [
-                'Tujuan utama pembelajaran pada modul "' . $title . '" adalah...',
-                'Menghafal seluruh nama perangkat keras',
-                'Memahami konsep dan mampu menerapkannya pada sistem',
-                'Menghindari penggunaan data',
-                'Menghapus proses organisasi',
-                'B',
-                'Modul ini menekankan pemahaman konsep dan penerapannya.',
-            ],
-            [
-                'Dalam penerapan ' . $title . ', langkah awal yang paling tepat adalah...',
-                'Mengidentifikasi kebutuhan dan masalah',
-                'Menghapus dokumentasi',
-                'Memilih perangkat tanpa analisis',
-                'Mengabaikan pengguna',
-                'A',
-                'Identifikasi kebutuhan menjadi dasar perancangan yang tepat.',
-            ],
-            [
-                'Dokumentasi hasil pembelajaran pada modul ini penting untuk...',
-                'Menjamin semua proses dilakukan tanpa evaluasi',
-                'Menyimpan bukti kebutuhan, keputusan, dan hasil analisis',
-                'Menghilangkan peran pengguna',
-                'Mengganti proses pengujian',
-                'B',
-                'Dokumentasi membantu menjaga konsistensi dan komunikasi.',
-            ],
-            [
-                'Contoh penggunaan pengetahuan sistem informasi yang baik adalah...',
-                'Mengambil keputusan berdasarkan data yang relevan',
-                'Mengabaikan kebutuhan pengguna',
-                'Menggunakan data tanpa validasi',
-                'Menghindari evaluasi',
-                'A',
-                'Keputusan yang baik didukung data relevan dan valid.',
-            ],
-            [
-                'Evaluasi setelah mempelajari modul bertujuan untuk...',
-                'Menilai pemahaman dan kesiapan penerapan',
-                'Menghapus hasil belajar',
-                'Menggantikan kebutuhan pengguna',
-                'Menutup proses dokumentasi',
-                'A',
-                'Evaluasi memastikan tujuan pembelajaran tercapai.',
-            ],
-        ];
+    $quizSource = __DIR__ . '/quiz_questions_modul_1_7.txt';
+    $quizSourceText = file_get_contents($quizSource);
+    if ($quizSourceText === false) {
+        throw new RuntimeException('File soal kuis tidak ditemukan: ' . $quizSource);
+    }
 
-        foreach ($questions as $questionIndex => $question) {
-            $insertQuestion->execute([
-                'quiz_id' => $quizId,
-                'question_text' => $question[0],
-                'option_a' => $question[1],
-                'option_b' => $question[2],
-                'option_c' => $question[3],
-                'option_d' => $question[4],
-                'correct_option' => $question[5],
-                'explanation' => $question[6],
-                'sort_order' => $questionIndex + 1,
-            ]);
+    $questions = [];
+    preg_match_all(
+        '/^Modul\s+(\d+)\s+—\s+[^\r\n]+/m',
+        $quizSourceText,
+        $moduleHeaders,
+        PREG_OFFSET_CAPTURE
+    );
+
+    for ($moduleIndex = 0; $moduleIndex < count($moduleHeaders[1]); $moduleIndex++) {
+        $sourceModuleNumber = (int)$moduleHeaders[1][$moduleIndex][0];
+        if ($sourceModuleNumber !== $moduleNumber) {
+            continue;
         }
+
+        $moduleHeaderOffset = $moduleHeaders[0][$moduleIndex][1];
+        $moduleHeaderText = $moduleHeaders[0][$moduleIndex][0];
+        $moduleContentStart = $moduleHeaderOffset + strlen($moduleHeaderText);
+        $moduleContentEnd = isset($moduleHeaders[0][$moduleIndex + 1])
+            ? $moduleHeaders[0][$moduleIndex + 1][1]
+            : strlen($quizSourceText);
+        $moduleText = substr($quizSourceText, $moduleContentStart, $moduleContentEnd - $moduleContentStart);
+
+        preg_match_all(
+            '/(?ms)^(\d+)\.\s*(.*?)\r?\nA\.\s*(.*?)\r?\nB\.\s*(.*?)\r?\nC\.\s*(.*?)\r?\nD\.\s*(.*?)(?=\r?\n(?:\d+\.\s|Kunci Jawaban Modul)|\z)/',
+            $moduleText,
+            $questionMatches,
+            PREG_SET_ORDER
+        );
+
+        preg_match('/Kunci Jawaban Modul\s+' . $moduleNumber . ':([\s\S]*?)(?=^Modul\s+\d+\s+—|\z)/mi', $quizSourceText, $keyMatch);
+        $answerKeys = [];
+        if (isset($keyMatch[1])) {
+            preg_match_all('/(\d+)\.\s*([A-D])/i', $keyMatch[1], $keyMatches, PREG_SET_ORDER);
+            foreach ($keyMatches as $keyPair) {
+                $answerKeys[(int)$keyPair[1]] = strtoupper($keyPair[2]);
+            }
+        }
+
+        foreach ($questionMatches as $questionMatch) {
+            $questionNumber = (int)$questionMatch[1];
+            $correctOption = $answerKeys[$questionNumber] ?? 'A';
+            $optionText = [
+                'A' => trim($questionMatch[3]),
+                'B' => trim($questionMatch[4]),
+                'C' => trim($questionMatch[5]),
+                'D' => trim($questionMatch[6]),
+            ];
+            $questions[] = [
+                trim(preg_replace('/\s+/', ' ', $questionMatch[2])),
+                $optionText['A'],
+                $optionText['B'],
+                $optionText['C'],
+                $optionText['D'],
+                $correctOption,
+                'Jawaban benar: ' . $correctOption . '. ' . $optionText[$correctOption],
+            ];
+        }
+        break;
+    }
+
+    if (!isset($quizId) || !$quizId) {
+        continue;
+    }
+
+    // The seed refreshes quiz questions so each module has its own tailored set.
+    $deleteQuestions = $pdo->prepare('DELETE FROM quiz_questions WHERE quiz_id=:quiz_id');
+    $deleteQuestions->execute(['quiz_id' => (int)$quizId]);
+
+    foreach ($questions as $questionIndex => $question) {
+        $insertQuestion->execute([
+            'quiz_id' => $quizId,
+            'question_text' => $question[0],
+            'option_a' => $question[1],
+            'option_b' => $question[2],
+            'option_c' => $question[3],
+            'option_d' => $question[4],
+            'correct_option' => $question[5],
+            'explanation' => $question[6],
+            'sort_order' => $questionIndex + 1,
+        ]);
     }
 }
 
-fwrite(STDOUT, "8 modul dan 40 submateri telah disiapkan.\n");
+$pdo->exec("DELETE FROM materials WHERE user_id IS NULL AND code = 'MODUL-08'");
+
+fwrite(STDOUT, "7 modul, 35 submateri, dan 140 soal kuis telah disiapkan.\n");

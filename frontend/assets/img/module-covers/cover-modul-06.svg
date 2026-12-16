@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8f9fb"/><stop offset="1" stop-color="#d6f1f3"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#276f82" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="548" cy="58" r="110" fill="#c2e9ee" opacity=".8"/>
+  <circle cx="73" cy="320" r="120" fill="#d1eff0"/>
+  <path d="M218 174h88m126 0h-74m-77 25 54 68m50-68-54 68" fill="none" stroke="#76bac5" stroke-width="7" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="61" y="97" width="157" height="174" rx="18" fill="#fff"/>
+    <rect x="61" y="97" width="157" height="42" rx="18" fill="#38a4b4"/>
+    <path d="M61 120v19h157v-19" fill="#38a4b4"/>
+    <circle cx="84" cy="118" r="6" fill="#fff" opacity=".8"/>
+    <path d="M83 158h112M83 184h112M83 210h112M83 236h112" stroke="#d8e9eb" stroke-width="7" stroke-linecap="round"/>
+    <rect x="306" y="74" width="168" height="106" rx="18" fill="#fff"/>
+    <rect x="306" y="74" width="168" height="38" rx="18" fill="#278ba0"/>
+    <path d="M306 94v18h168V94" fill="#278ba0"/>
+    <circle cx="329" cy="93" r="6" fill="#fff" opacity=".8"/>
+    <path d="M331 132h118M331 154h78" stroke="#d8e9eb" stroke-width="7" stroke-linecap="round"/>
+    <rect x="306" y="235" width="168" height="90" rx="18" fill="#fff"/>
+    <rect x="306" y="235" width="168" height="36" rx="18" fill="#49b4bd"/>
+    <path d="M306 253v18h168v-18" fill="#49b4bd"/>
+    <circle cx="329" cy="253" r="6" fill="#fff" opacity=".8"/>
+    <path d="M331 290h118M331 309h78" stroke="#d8e9eb" stroke-width="7" stroke-linecap="round"/>
+    <rect x="422" y="133" width="157" height="174" rx="18" fill="#fff"/>
+    <rect x="422" y="133" width="157" height="42" rx="18" fill="#63c2bf"/>
+    <path d="M422 156v19h157v-19" fill="#63c2bf"/>
+    <circle cx="445" cy="154" r="6" fill="#fff" opacity=".8"/>
+    <path d="M444 194h112M444 220h112M444 246h112M444 272h112" stroke="#d8e9eb" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

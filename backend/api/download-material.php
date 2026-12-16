@@ -7,6 +7,7 @@ header('Cache-Control: private, no-store');
 
 require_once __DIR__ . '/../config/session.php';
 require_once __DIR__ . '/../config/database.php';
+$materialFiles = require __DIR__ . '/../config/material-files.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     sendJson(405, ['success' => false, 'message' => 'Metode request tidak diizinkan.']);
@@ -26,7 +27,7 @@ if (empty($_SESSION['user_id'])) {
 try {
     $pdo = getDbConnection();
     $materialStmt = $pdo->prepare(
-        'SELECT title FROM materials
+        'SELECT title, code FROM materials
          WHERE id = :id AND (user_id IS NULL OR user_id = :user_id)
          LIMIT 1'
     );
@@ -43,7 +44,8 @@ if (!$material) {
     sendJson(404, ['success' => false, 'message' => 'Materi tidak ditemukan atau Anda tidak memiliki akses.']);
 }
 
-$filePath = __DIR__ . '/../storage/materials/' . $materialId . '.pdf';
+$pdfFilename = $materialFiles[$material['code']]['pdf'] ?? ($materialId . '.pdf');
+$filePath = __DIR__ . '/../storage/materials/' . $pdfFilename;
 if (!is_file($filePath) || !is_readable($filePath)) {
     sendJson(404, ['success' => false, 'message' => 'File PDF untuk materi ini belum tersedia.']);
 }
@@ -71,7 +73,8 @@ $filename = trim((string)$filename, '-_.');
 if ($filename === '') {
     $filename = 'materi-' . $materialId;
 }
-header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');
+$disposition = ($_GET['inline'] ?? '') === '1' ? 'inline' : 'attachment';
+header('Content-Disposition: ' . $disposition . '; filename="' . $filename . '.pdf"');
 header('Content-Length: ' . $fileSize);
 header('Cache-Control: private, max-age=0, must-revalidate');
 readfile($filePath);

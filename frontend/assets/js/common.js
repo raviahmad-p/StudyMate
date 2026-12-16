@@ -2,11 +2,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   const menuBtn = document.getElementById("profileMenuBtn");
   const dropdown = document.getElementById("profileDropdown");
   if (menuBtn && dropdown) {
+    const closeProfileMenu = () => {
+      dropdown.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
     menuBtn.addEventListener("click", (event) => {
       event.stopPropagation();
       dropdown.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", dropdown.classList.contains("open") ? "true" : "false");
     });
-    document.addEventListener("click", () => dropdown.classList.remove("open"));
+    document.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target) && !menuBtn.contains(event.target)) {
+        closeProfileMenu();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeProfileMenu();
+        menuBtn.focus();
+      }
+    });
+    dropdown.addEventListener("click", (event) => event.stopPropagation());
   }
 
   const apiBase =
@@ -84,8 +100,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.querySelectorAll("#logoutBtn").forEach((button) => {
       button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
         await fetch(`${apiBase}/logout.php`, { method: "POST", credentials: "include" });
+        } finally {
+        localStorage.removeItem("studymate_offline_user_id");
         window.location.replace("index.html");
+        }
       });
     });
   } catch (error) {

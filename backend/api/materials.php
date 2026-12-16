@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/session.php';
+$materialFiles = require __DIR__ . '/../config/material-files.php';
 
 if (empty($_SESSION['user_id'])) {
     sendJson(401, ['success' => false, 'message' => 'Silakan login terlebih dahulu.']);
@@ -62,7 +63,8 @@ try {
         foreach ($materials as &$material) {
             $material['topics'] = json_decode((string)($material['topics_json'] ?? '[]'), true) ?: [];
             $material['is_studied'] = $material['studied_at'] !== null;
-            $material['has_file'] = is_file(__DIR__ . '/../storage/materials/' . (int)$material['id'] . '.pdf');
+            $pdfFilename = $materialFiles[$material['code']]['pdf'] ?? ((int)$material['id'] . '.pdf');
+            $material['has_file'] = is_file(__DIR__ . '/../storage/materials/' . $pdfFilename);
 
             $subStmt = $pdo->prepare(
                 'SELECT s.id, s.code, s.title, s.summary, s.content, s.summary_text, s.example_text, s.sort_order,
