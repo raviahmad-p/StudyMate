@@ -1,0 +1,8 @@
+
+database-production.php
+
+# File konfigurasi produksi dan paket deployment
+backend-deploy/
+upload-package/
+studymate-backend.zip
+database-production.php

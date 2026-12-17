@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/backend/:path*",
+      "destination": "https://studymate-iti.rf.gd/backend/:path*"
+    }
+  ]
+}
