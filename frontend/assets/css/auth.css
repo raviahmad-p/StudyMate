@@ -401,7 +401,7 @@ body.login-page .auth-left {
   background-color: #eff6ff;
   background-image: url("../img/login-left-design.png");
   background-position: center;
-  background-size: 100% 100%;
+  background-size: contain;
   background-repeat: no-repeat;
   padding: 0;
   justify-content: flex-start;
